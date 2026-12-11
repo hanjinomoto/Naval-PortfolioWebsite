@@ -37,6 +37,17 @@ export const EMBLEM_INITIALS = portfolio.person.fullName
 /** Build year, rendered statically at export time. */
 export const EDITION_YEAR = new Date().getFullYear();
 
+/** Last-updated date: the build date, baked into the static export. */
+const BUILD_DATE = new Date();
+export const LAST_UPDATED = {
+  iso: [
+    BUILD_DATE.getFullYear(),
+    String(BUILD_DATE.getMonth() + 1).padStart(2, "0"),
+    String(BUILD_DATE.getDate()).padStart(2, "0"),
+  ].join("-"),
+  label: BUILD_DATE.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
+} as const;
+
 export function cn(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
 }

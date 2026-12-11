@@ -1,4 +1,4 @@
-import { EDITION_YEAR, PUBLICATION, SECTIONS } from "@/components/site";
+import { EDITION_YEAR, LAST_UPDATED, PUBLICATION } from "@/components/site";
 import { portfolio } from "@/content/portfolio";
 import { Emblem } from "@/components/ui/Emblem";
 
@@ -14,8 +14,11 @@ export function Masthead() {
         <p className="kicker text-center text-[0.8125rem] lg:border-x lg:border-rule-soft">
           {city} Edition · Portfolio Issue <span className="tabular">{EDITION_YEAR}</span>
         </p>
-        <p className="kicker hidden text-right text-[0.8125rem] lg:block">
-          {SECTIONS.length} Sections Within
+        <p className="kicker text-center text-[0.8125rem] lg:text-right">
+          Last Updated{" "}
+          <time dateTime={LAST_UPDATED.iso} className="tabular">
+            {LAST_UPDATED.label}
+          </time>
         </p>
       </div>
 

@@ -413,6 +413,42 @@
     }
   }
 
+  /* Demo video plate: aged print by default, true color on request */
+  .plate-video {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    background: var(--color-ink);
+    filter: grayscale(1) sepia(0.35) contrast(1.05) brightness(0.95);
+    transition: filter 500ms ease;
+  }
+  .plate-video.is-color {
+    filter: none;
+  }
+  .plate-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-ink);
+    background: var(--color-paper-fresh);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .plate-control:hover,
+  .plate-control[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: var(--color-paper-fresh);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plate-video,
+    .plate-control {
+      transition: none;
+    }
+  }
+
   /* Ribbon (spec §3.12) */
   .ribbon {
     display: inline-block;

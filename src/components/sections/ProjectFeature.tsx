@@ -5,6 +5,7 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 import type { Project } from "@/content/portfolio";
 import { Emblem } from "@/components/ui/Emblem";
 import { Kicker } from "@/components/ui/Kicker";
+import { VideoPlate } from "@/components/ui/VideoPlate";
 
 type ProjectFeatureProps = {
   project: Project;
@@ -24,7 +25,9 @@ export function ProjectFeature({ project, plate, continuedLabel, featured = fals
     <article aria-labelledby={titleId} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       {/* Plate: image if supplied, otherwise a typographic panel */}
       <figure className="m-0 w-full sm:mx-auto sm:max-w-[480px] lg:col-span-5 lg:mx-0 lg:max-w-none">
-        {project.image ? (
+        {project.video ? (
+          <VideoPlate src={project.video} label={`Demo recording of ${project.title}`} />
+        ) : project.image ? (
           <div className="photo-frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

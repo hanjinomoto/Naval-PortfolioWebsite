@@ -59,6 +59,8 @@ export type Project = {
   technologies: string[];
   links: Link[];
   image: string | null;
+  /** Optional demo video (served from /public). Shown instead of the image when present. */
+  video?: string | null;
 };
 
 export type Training = {
@@ -259,7 +261,8 @@ export const portfolio: Portfolio = {
         "Python (machine learning)",
       ],
       links: [], // [ADD LINK] if a demo or repository can be shared
-      image: null, // [ADD SCREENSHOT]
+      image: null,
+      video: "/SmartFlowNLEX.mp4",
     },
     {
       id: "nevermore-deadly-secrets",
