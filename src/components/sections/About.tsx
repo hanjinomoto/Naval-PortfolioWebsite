@@ -51,9 +51,9 @@ export function About() {
           </div>
         </article>
 
-        {/* Sidebar: on mobile the fact box comes first for scannability. */}
-        <aside aria-label="About at a glance" className="order-first flex flex-col gap-8 sm:order-none sm:grid sm:grid-cols-2 lg:col-span-4 lg:flex">
-          <div className="clipping">
+        {/* Sidebar: follows the article in reading order on every viewport. */}
+        <aside aria-label="About at a glance" className="flex flex-col gap-8 sm:grid sm:grid-cols-2 lg:col-span-4 lg:flex">
+          <div className="clipping sm:self-start">
             <Kicker>Fact Box</Kicker>
             <dl className="mt-3 divide-y divide-rule-soft text-small">
               {facts.map((f) => (
@@ -76,26 +76,30 @@ export function About() {
           </figure>
 
           {society ? (
-            <p className="border-l-2 border-gilt pl-4 font-serif text-lg italic text-ink-brown">
+            <p className="border-l-2 border-gilt pl-4 font-serif text-lg italic text-ink-brown sm:col-span-2 lg:col-span-1">
               <span className="kicker mb-1 block not-italic text-gilt-ink">Highlight</span>
               {society.role}, {society.name}
             </p>
           ) : null}
 
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Kicker>Off the Record</Kicker>
-            <h4 className="headline mt-1 text-headline-sm">Interests</h4>
-            <ul className="en-dash-list mt-2 text-small">
-              {person.interests.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <h4 className="headline mt-5 text-headline-sm">Strengths</h4>
-            <ul className="en-dash-list mt-2 text-small">
-              {person.strengths.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+          <div className="sm:col-span-2 sm:grid sm:grid-cols-2 sm:gap-x-8 lg:col-span-1 lg:block">
+            <Kicker className="sm:col-span-2">Off the Record</Kicker>
+            <div>
+              <h4 className="headline mt-1 text-headline-sm">Interests</h4>
+              <ul className="en-dash-list mt-2 text-small">
+                {person.interests.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="headline mt-5 text-headline-sm sm:mt-1 lg:mt-5">Strengths</h4>
+              <ul className="en-dash-list mt-2 text-small">
+                {person.strengths.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </aside>
       </div>

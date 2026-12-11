@@ -36,7 +36,7 @@ export function Skills() {
                   <>
                     <span className="block text-ink-faded text-[1rem] tracking-[0.06em]">
                       {FLAVOUR[group.id]}:
-                    </span>
+                    </span>{" "}
                     {group.title}
                   </>
                 ) : (
@@ -57,7 +57,7 @@ export function Skills() {
               </ul>
             </div>
           ))}
-          <p className="break-inside-avoid text-micro italic text-ink-faded">
+          <p className="break-inside-avoid text-small italic text-ink-faded">
             Inquire: Box I, Owl Post.{" "}
             <a href="#contact" className="link-ink not-italic">
               Send word

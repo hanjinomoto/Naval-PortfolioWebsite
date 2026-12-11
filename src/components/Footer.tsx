@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="page-container pb-10 pt-12">
       <span className="rule-double" aria-hidden="true" />
-      <div className="grid grid-cols-1 gap-3 border-b border-ink py-4 text-center text-small text-ink-faded sm:grid-cols-3 sm:gap-0">
+      <div className="grid grid-cols-1 gap-3 border-b border-ink py-4 text-center text-small text-ink-faded sm:grid-cols-3 sm:items-center sm:gap-0 [&>p]:mt-0">
         <p className="kicker sm:text-left">
           <span className="tabular">© {EDITION_YEAR}</span> {fullName}
         </p>

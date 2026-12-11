@@ -9,7 +9,7 @@ export function Masthead() {
   return (
     <header id="masthead" className="page-container pt-4 sm:pt-6">
       {/* Meta strip */}
-      <div className="grid grid-cols-1 border-y border-ink py-1.5 text-micro text-ink-faded lg:grid-cols-3">
+      <div className="grid grid-cols-1 items-center border-y border-ink py-1.5 text-micro text-ink-faded lg:grid-cols-3 [&>p]:mt-0">
         <p className="kicker hidden text-[0.8125rem] lg:block">Vol. I · No. 1</p>
         <p className="kicker text-center text-[0.8125rem] lg:border-x lg:border-rule-soft">
           {city} Edition · Portfolio Issue <span className="tabular">{EDITION_YEAR}</span>

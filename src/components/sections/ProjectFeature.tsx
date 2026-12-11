@@ -23,7 +23,7 @@ export function ProjectFeature({ project, plate, continuedLabel, featured = fals
   return (
     <article aria-labelledby={titleId} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       {/* Plate: image if supplied, otherwise a typographic panel */}
-      <figure className="m-0 lg:col-span-5">
+      <figure className="m-0 w-full sm:mx-auto sm:max-w-[480px] lg:col-span-5 lg:mx-0 lg:max-w-none">
         {project.image ? (
           <div className="photo-frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}

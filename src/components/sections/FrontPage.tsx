@@ -93,6 +93,9 @@ export function FrontPage() {
                 <h2 id="featured-story-title" className="headline mt-2 text-headline-md">
                   {featured.title}
                   {featured.subtitle ? (
+                    <span className="sr-only">: </span>
+                  ) : null}
+                  {featured.subtitle ? (
                     <span className="block text-headline-sm text-ink-brown">{featured.subtitle}</span>
                   ) : null}
                 </h2>

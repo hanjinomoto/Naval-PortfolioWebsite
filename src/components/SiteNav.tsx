@@ -69,13 +69,18 @@ export function SiteNav() {
     <nav
       aria-label="Sections"
       className="sticky top-0 z-40 border-b-2 border-ink bg-paper-aged"
+      onBlur={(e) => {
+        // Close the dropdown when focus moves outside the nav (Tab past the
+        // last link, or a click elsewhere) so it never covers the focused element.
+        if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
     >
       <div className="page-container relative flex h-14 items-center justify-between lg:h-16 lg:justify-center">
         {/* Compact title: always on mobile/tablet; fades in on wide desktop. */}
         <a
           href="#front-page"
           className={cn(
-            "headline text-[1.25rem] leading-none text-ink transition-opacity duration-200 lg:hidden",
+            "headline inline-flex min-h-11 items-center text-[1.25rem] leading-none text-ink transition-opacity duration-200 lg:hidden",
           )}
         >
           {PUBLICATION.name}
@@ -85,7 +90,7 @@ export function SiteNav() {
           tabIndex={compact ? undefined : -1}
           aria-hidden={compact ? undefined : true}
           className={cn(
-            "headline absolute left-12 hidden text-[1.25rem] leading-none text-ink transition-opacity duration-200 xl:block",
+            "headline absolute left-12 hidden min-h-11 items-center text-[1.25rem] leading-none text-ink transition-opacity duration-200 xl:inline-flex",
             compact ? "opacity-100" : "pointer-events-none opacity-0",
           )}
         >

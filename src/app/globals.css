@@ -71,6 +71,9 @@
     background-color: var(--color-parchment);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
+    /* Keeps anchor targets and keyboard-focused elements clear of the sticky
+       section nav (56px / 64px tall), WCAG 2.4.11. */
+    scroll-padding-top: 72px;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -120,10 +123,6 @@
     body::before {
       display: none;
     }
-  }
-
-  section[id] {
-    scroll-margin-top: 72px;
   }
 
   main:focus {
@@ -251,14 +250,19 @@
       column-count: 2;
       column-gap: 2rem;
       column-rule: 1px solid var(--color-rule-soft);
-      text-align: justify;
-      hyphens: auto;
     }
     .col-text > * {
       break-inside: avoid-column;
     }
     .col-text > p {
       break-inside: auto;
+    }
+  }
+  /* Justify only once columns are wide enough to avoid rivers (~45ch+). */
+  @media (min-width: 1280px) {
+    .col-text {
+      text-align: justify;
+      hyphens: auto;
     }
   }
 
@@ -560,6 +564,14 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .reveal[data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Never print sections that have not been scrolled into view yet. */
+@media print {
   .reveal[data-reveal="hidden"] {
     opacity: 1;
     transform: none;
