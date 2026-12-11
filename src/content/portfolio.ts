@@ -121,7 +121,7 @@ export const portfolio: Portfolio = {
       "An Information Systems student at the University of Santo Tomas specializing in Business Analytics, Secretary of the UST Salinggawi Dance Troupe, and a stage manager for live events.",
     about: [
       "Jertz Avryll M. Naval has been studying for a Bachelor of Science in Information Systems, specializing in Business Analytics, at the College of Information and Computing Sciences of the University of Santo Tomas since August 2023. Before university, Jertz completed the Science, Technology, Engineering and Mathematics strand at Saint Jerome's Academy of Bagabag Inc., graduating with honors.",
-      "On the academic side, Jertz served as Quality Assurance for E-Recruit, a web-based employee and recruitment management system for 6R Diamond International Cargo Logistics Inc., writing User Acceptance Testing questions, validating the system against its requirements, and proofreading the documentation.",
+      "On the academic side, Jertz is Quality Assurance for SmartFlow NLEX, a decision-intelligence system for traffic and incident management on the North Luzon Expressway, writing its User Acceptance Testing cases and running load and stress tests with k6. In the same academic year Jertz worked on game development for Nevermore: Deadly Secrets, a 3D interactive mystery game with real-time analytics. Earlier, Jertz served as Quality Assurance for E-Recruit, a web-based employee and recruitment management system for 6R Diamond International Cargo Logistics Inc.",
       "Beyond the classroom, Jertz is Secretary of the UST Salinggawi Dance Troupe, balancing intensive daily training with academics and with the group's paperwork, and has performed at events such as CCP Pasinaya. Jertz has also worked as a stage manager, calling cues and coordinating with contestants at the Montalban Festival 2025 Street Dance Competition and at Araw ng Kagitingan.",
       "Jertz hopes to bring these skills and teamwork to an organization that values honest service, contributing to its success while continuing to grow professionally and personally.",
     ],
@@ -140,7 +140,7 @@ export const portfolio: Portfolio = {
       { label: "Personal", address: "jertz.a.naval@gmail.com" },
       { label: "University", address: "jertzavryll.naval.cics@ust.edu.ph" },
     ],
-    linkedin: null, // [ADD LINK] not on the CV
+    linkedin: "https://www.linkedin.com/in/jertz-naval-b73337394/",
     github: null, // [ADD LINK] not on the CV
   },
 
@@ -232,6 +232,54 @@ export const portfolio: Portfolio = {
   ],
 
   projects: [
+    {
+      id: "smartflow-nlex",
+      category: "Academic Project", // CV heading: "Academic Project Experience"
+      title: "SmartFlow NLEX",
+      subtitle: "A Decision-Intelligence System for Traffic and Incident Management on the North Luzon Expressway",
+      role: "Quality Assurance",
+      period: "A.Y. 2026–2027",
+      summary:
+        "Jertz serves as Quality Assurance on SmartFlow NLEX, testing the system end to end: writing the User Acceptance Testing cases, load- and stress-testing the dashboard and API, and checking the forecasts, recommendations and simulation sandbox against the requirements.",
+      contributions: [
+        "Wrote the User Acceptance Testing (UAT) test cases and set up a test account for each operator role",
+        "Ran load and stress tests on the dashboard and API with k6",
+        "Checked the forecasts, recommendations and simulation sandbox against the system requirements and the objectives",
+      ],
+      // k6 is from the CV; the rest is the system's stack as described by the owner (not Jertz's personal skills).
+      technologies: [
+        "k6",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Electron",
+        "Node.js / Express",
+        "PostgreSQL + PostGIS",
+        "Supabase Auth",
+        "Python (machine learning)",
+      ],
+      links: [], // [ADD LINK] if a demo or repository can be shared
+      image: null, // [ADD SCREENSHOT]
+    },
+    {
+      id: "nevermore-deadly-secrets",
+      category: "Academic Project",
+      title: "Nevermore: Deadly Secrets",
+      subtitle: "A 3D Interactive Mystery Game with Real-Time Analytics",
+      role: "Game Development",
+      period: "A.Y. 2026–2027",
+      summary:
+        "Jertz worked on the development of Nevermore: Deadly Secrets, a 3D mystery game that brings descriptive, diagnostic, predictive and prescriptive analytics into play through character selection, clue investigation and real-time gameplay tracking.",
+      contributions: [
+        "Developed a 3D mystery game integrating descriptive, diagnostic, predictive and prescriptive analytics",
+        "Designed interactive gameplay features, including character selection, clue investigation and decision-making mechanics",
+        "Integrated real-time gameplay tracking and analytics to support player decisions and improve the gaming experience",
+        "Collaborated in developing, testing and improving game functionality and user experience",
+      ],
+      technologies: [], // CV names none (game engine, language). See content-review.md
+      links: [], // [ADD LINK]
+      image: null, // [ADD SCREENSHOT]
+    },
     {
       id: "e-recruit",
       category: "Academic Project", // CV heading: "Academic Project Experience"

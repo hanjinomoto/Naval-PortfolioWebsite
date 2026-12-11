@@ -81,3 +81,16 @@ The **objective** is kept word for word.
 - `strengths`: taken from the skills list (teamwork and collaboration, organizational leadership, project management, oral and written communication).
 - `interests`: business analytics and information systems (from the degree), plus dance and the performing arts (from Salinggawi).
 - Portrait `alt` text describes the photo: "Portrait of Jertz Avryll M. Naval wearing a white collared shirt with red and blue trim".
+
+## Update — resume revision of 2026-12-12
+
+Diffed against the previous CV. Changes applied to `src/content/portfolio.ts`:
+
+- **LinkedIn added** (`https://www.linkedin.com/in/jertz-naval-b73337394/`) — now shown in Contact. Resolves the earlier "no LinkedIn" item. GitHub still absent.
+- **New project: SmartFlow NLEX** (Quality Assurance, A.Y. 2026–2027) — now the first/featured project. Bullets kept close to the CV. Replaces the earlier note that SmartFlow was "not on the CV".
+  - Technologies: `k6` is from the CV; the other entries are the system's stack as described by the owner in chat (Next.js, React, TypeScript, Electron, Node.js/Express, PostgreSQL + PostGIS, Supabase Auth, Python ML). They describe the system, not the owner's personal skills — **confirm** you are happy to list them.
+- **New project: Nevermore: Deadly Secrets** (Game Development, A.Y. 2026–2027). **Missing:** engine/language/tools, team size, links, screenshots.
+- About paragraph 2 rewritten to mention all three projects.
+- `public/NAVAL_Resume.pdf` replaced with the new CV (still shows home address and phone — owner decision still pending).
+
+Unchanged in the new CV (still pending): Production Assistant details, Araw ng Kagitingan date (June 2026), truncated Salinggawi bullet, Secretariat entry type, interests. `k6` is not in the CV's Skills list, so it was not added to the Skills section.
