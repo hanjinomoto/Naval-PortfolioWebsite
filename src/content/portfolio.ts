@@ -1,0 +1,324 @@
+/**
+ * Portfolio content for Jertz Avryll M. Naval.
+ *
+ * Source of truth: NAVAL_Resume.pdf (2 pages). Every fact below traces to the CV.
+ * Items that need the owner's confirmation are listed in docs/content-review.md
+ * and, where relevant, carried in `needsConfirmation` fields.
+ *
+ * Privacy: the home address and phone number on the CV are intentionally NOT
+ * included here. Null links (LinkedIn, GitHub) are hidden by components.
+ */
+
+export type Link = { label: string; href: string };
+
+export type Education = {
+  id: string;
+  degree: string;
+  specialization?: string;
+  level?: string;
+  school: string;
+  unit?: string;
+  location?: string;
+  start: string;
+  end: string;
+  honors?: string;
+  notes?: string[];
+};
+
+export type Experience = {
+  id: string;
+  role: string;
+  organization: string | null;
+  location?: string;
+  date: string | null;
+  highlights: string[];
+  category: "work" | "event" | "immersion";
+  needsConfirmation?: string;
+};
+
+export type Organization = {
+  id: string;
+  name: string;
+  institution: string;
+  role: string;
+  period: string;
+  highlights: string[];
+  needsConfirmation?: string;
+};
+
+export type Project = {
+  id: string;
+  title: string;
+  subtitle?: string;
+  client?: string;
+  role: string;
+  period: string;
+  summary: string;
+  contributions: string[];
+  technologies: string[];
+  links: Link[];
+  image: string | null;
+};
+
+export type Training = {
+  id: string;
+  title: string;
+  organizer: string;
+  institution?: string;
+  date: string;
+  kind: "forum" | "seminar" | "symposium" | "secretariat" | "workshop" | "training";
+  needsConfirmation?: string;
+};
+
+export type SkillGroup = { id: string; title: string; items: string[] };
+
+export type Portfolio = {
+  person: {
+    fullName: string;
+    shortName: string;
+    initials: string;
+    headline: string;
+    status: string;
+    location: string;
+    portrait: { src: string; alt: string } | null;
+    objective: string;
+    intro: string;
+    about: string[];
+    interests: string[];
+    strengths: string[];
+  };
+  contact: {
+    emails: { label: string; address: string }[];
+    linkedin: string | null;
+    github: string | null;
+  };
+  cv: { href: string; fileName: string } | null;
+  education: Education[];
+  experience: Experience[];
+  organizations: Organization[];
+  projects: Project[];
+  trainings: Training[];
+  skills: SkillGroup[];
+};
+
+export const portfolio: Portfolio = {
+  person: {
+    fullName: "Jertz Avryll M. Naval",
+    shortName: "Jertz Naval",
+    initials: "JN",
+    headline: "Information Systems student specializing in Business Analytics",
+    status:
+      "BS Information Systems (Business Analytics) student at the University of Santo Tomas, August 2023 to present",
+    location: "Manila, Philippines",
+    portrait: {
+      src: "/images/portrait.jpg",
+      alt: "Portrait of Jertz Avryll M. Naval wearing a white collared shirt with red and blue trim",
+    },
+    objective:
+      "To be able to apply my skills, knowledge, and teamwork abilities in a dynamic organization that aligns with my values and commitment to honest service. I aim to contribute to the company's success while continuously improving professionally and personally.",
+    intro:
+      "An Information Systems student at the University of Santo Tomas specializing in Business Analytics, Secretary of the UST Salinggawi Dance Troupe, and a stage manager for live events.",
+    about: [
+      "Jertz Avryll M. Naval has been studying for a Bachelor of Science in Information Systems, specializing in Business Analytics, at the College of Information and Computing Sciences of the University of Santo Tomas since August 2023. Before university, Jertz completed the Science, Technology, Engineering and Mathematics strand at Saint Jerome's Academy of Bagabag Inc., graduating with honors.",
+      "On the academic side, Jertz served as Quality Assurance for E-Recruit, a web-based employee and recruitment management system for 6R Diamond International Cargo Logistics Inc., writing User Acceptance Testing questions, validating the system against its requirements, and proofreading the documentation.",
+      "Beyond the classroom, Jertz is Secretary of the UST Salinggawi Dance Troupe, balancing intensive daily training with academics and with the group's paperwork, and has performed at events such as CCP Pasinaya. Jertz has also worked as a stage manager, calling cues and coordinating with contestants at the Montalban Festival 2025 Street Dance Competition and at Araw ng Kagitingan.",
+      "Jertz hopes to bring these skills and teamwork to an organization that values honest service, contributing to its success while continuing to grow professionally and personally.",
+    ],
+    interests: [
+      "Business analytics",
+      "Information systems",
+      "Dance and the performing arts",
+    ],
+    strengths: [
+      "Teamwork and collaboration",
+      "Organizational leadership",
+      "Project management",
+      "Oral and written communication",
+    ],
+  },
+
+  contact: {
+    emails: [
+      { label: "Personal", address: "jertz.a.naval@gmail.com" },
+      { label: "University", address: "jertzavryll.naval.cics@ust.edu.ph" },
+    ],
+    linkedin: null, // [ADD LINK] not on the CV
+    github: null, // [ADD LINK] not on the CV
+  },
+
+  // NOTE: the PDF itself contains the home address and phone number. See docs/content-review.md.
+  cv: { href: "/NAVAL_Resume.pdf", fileName: "NAVAL_Resume.pdf" },
+
+  education: [
+    {
+      id: "ust-bsis",
+      degree: "Bachelor of Science in Information Systems",
+      specialization: "Business Analytics",
+      level: "Tertiary",
+      school: "University of Santo Tomas",
+      unit: "College of Information and Computing Sciences",
+      location: "España, Manila, Philippines",
+      start: "August 2023",
+      end: "Present",
+    },
+    {
+      id: "sja-shs-stem",
+      degree: "Science, Technology, Engineering and Mathematics (STEM)",
+      level: "Senior High School",
+      school: "Saint Jerome's Academy of Bagabag Inc.",
+      start: "August 2021",
+      end: "June 2023",
+      honors: "With Honors",
+    },
+  ],
+
+  experience: [
+    {
+      id: "stage-manager-araw-ng-kagitingan",
+      role: "Stage Manager",
+      organization: "Araw ng Kagitingan",
+      date: "June 2026",
+      highlights: ["Called cues", "Coordinated with the contestants"],
+      category: "event",
+      needsConfirmation:
+        "Araw ng Kagitingan is normally April 9; confirm the June 2026 date and the organizer/venue.",
+    },
+    {
+      id: "stage-manager-montalban-festival-2025",
+      role: "Stage Manager",
+      organization: "Montalban Festival 2025: Street Dance Competition",
+      date: "April 2025",
+      highlights: ["Called cues", "Coordinated with the contestants"],
+      category: "event",
+    },
+    {
+      id: "work-immersion-lgu-bagabag",
+      role: "Work Immersion",
+      organization: "LGU Bagabag – Office of the Local Chief Executive",
+      location: "Bagabag, Nueva Vizcaya",
+      date: "March 20, 2023 – March 31, 2023",
+      highlights: [
+        "Received and sent letters",
+        "Created publication materials for advisories and announcements",
+      ],
+      category: "immersion",
+    },
+    {
+      id: "production-assistant",
+      role: "Production Assistant",
+      organization: null,
+      date: null,
+      highlights: [],
+      category: "work",
+      needsConfirmation:
+        "The CV lists only the title. Add organization, date and responsibilities, or remove this entry.",
+    },
+  ],
+
+  organizations: [
+    {
+      id: "ust-salinggawi",
+      name: "UST Salinggawi Dance Troupe",
+      institution: "University of Santo Tomas",
+      role: "Secretary",
+      period: "2023 – Present",
+      highlights: [
+        "Committed to intensive daily training to strengthen dance skills while balancing academic responsibilities",
+        "Performed at prestigious events such as CCP Pasinaya, as well as the troupe's own concerts",
+        "Collaborated with a team of 40 members, building strong rapport and good working relationships for better teamwork",
+        "Processed the group's documents, such as event requirements and the scholarship lineup",
+      ],
+      needsConfirmation:
+        "The last bullet is cut off on the CV (\"...Event Requirements, Scholarship Lineup, and\"). Supply the missing item(s).",
+    },
+  ],
+
+  projects: [
+    {
+      id: "e-recruit",
+      title: "E-Recruit",
+      subtitle: "A Web-Based Employee & Recruitment Management System",
+      client: "6R Diamond International Cargo Logistics Inc.",
+      role: "Quality Assurance",
+      period: "A.Y. 2025–2026",
+      summary:
+        "An academic project: a web-based employee and recruitment management system built for 6R Diamond International Cargo Logistics Inc., where Jertz served as Quality Assurance.",
+      contributions: [
+        "Formulated test questions for User Acceptance Testing",
+        "Validated that the system meets its requirements",
+        "Proofread the documentation paper",
+      ],
+      technologies: [], // CV names none. See content-review.md
+      links: [], // [ADD LINK] if a demo or repository can be shared
+      image: null, // [ADD SCREENSHOT]
+    },
+  ],
+
+  trainings: [
+    {
+      id: "17th-interactive-youth-forum",
+      title: "17th Interactive Youth Forum",
+      organizer: "Philippine Association of Practitioners of Student Affairs and Services, Inc.",
+      date: "February 25–27, 2026",
+      kind: "forum",
+    },
+    {
+      id: "secretariat-chamber-of-secretaries",
+      title: "SECRETARIAT: Chamber of Secretaries",
+      organizer: "Office for Student Affairs",
+      institution: "University of Santo Tomas",
+      date: "November 6, 2025",
+      kind: "secretariat",
+      needsConfirmation:
+        "Listed under Trainings/Seminars. Confirm whether this was a training attended or a secretariat role held.",
+    },
+    {
+      id: "thomasian-global-summit-2024",
+      title: "The Thomasian Global Summit 2024: Symposium",
+      organizer: "Office for Student Affairs",
+      institution: "University of Santo Tomas",
+      date: "May 10, 2024",
+      kind: "symposium",
+    },
+    {
+      id: "flourish-intentional-life",
+      title: "Flourish: Creating and Living an Intentional Life",
+      organizer: "Counseling and Career Center",
+      institution: "University of Santo Tomas",
+      date: "October 24, 2023",
+      kind: "seminar",
+    },
+  ],
+
+  skills: [
+    {
+      id: "tools-software",
+      title: "Tools & Software",
+      items: ["Microsoft Office", "Microsoft Teams", "Google Suite", "Adobe Acrobat"],
+    },
+    {
+      id: "technical",
+      title: "Technical",
+      items: [
+        "Front-end programming",
+        "Basic knowledge of NeonDB",
+        "Basic knowledge of Supabase",
+      ],
+    },
+    {
+      id: "professional",
+      title: "Professional",
+      items: ["Project management", "Organizational leadership", "Teamwork and collaboration"],
+    },
+    {
+      id: "communication-languages",
+      title: "Communication & Languages",
+      items: ["Oral and written communication in English", "Oral and written communication in Filipino"],
+    },
+    {
+      id: "social-media",
+      title: "Social Media",
+      items: ["Facebook", "LinkedIn", "Instagram", "X", "TikTok"],
+    },
+  ],
+};
