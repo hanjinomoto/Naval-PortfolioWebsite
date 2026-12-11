@@ -5,7 +5,8 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const CATEGORY_LABEL: Record<ExperienceEntry["category"], string> = {
   event: "Stage Management",
-  work: "Employment",
+  // The CV lists these under "Work Experience" without saying they were paid employment.
+  work: "Work Experience",
   immersion: "Work Immersion",
 };
 

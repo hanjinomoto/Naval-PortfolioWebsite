@@ -32,7 +32,7 @@ export function Education() {
 
             <dl className="mt-5 divide-y divide-candle/25 border-y border-candle/25 text-small">
               <div className="grid grid-cols-[7rem_1fr] gap-3 py-2">
-                <dt className="kicker text-candle">Programme</dt>
+                <dt className="kicker text-candle">Program</dt>
                 <dd>
                   {entry.degree}
                   {entry.specialization ? (
@@ -56,7 +56,7 @@ export function Education() {
               ) : null}
               {entry.honors ? (
                 <div className="grid grid-cols-[7rem_1fr] gap-3 py-2">
-                  <dt className="kicker text-candle">Honours</dt>
+                  <dt className="kicker text-candle">Honors</dt>
                   <dd className="font-semibold">{entry.honors}</dd>
                 </div>
               ) : null}

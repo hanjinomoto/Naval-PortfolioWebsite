@@ -14,7 +14,7 @@ export function About() {
     ...(university
       ? [
           {
-            label: "Programme",
+            label: "Program",
             value: university.specialization
               ? `${university.degree} (${university.specialization})`
               : university.degree,
@@ -84,14 +84,16 @@ export function About() {
 
           <div className="sm:col-span-2 sm:grid sm:grid-cols-2 sm:gap-x-8 lg:col-span-1 lg:block">
             <Kicker className="sm:col-span-2">Off the Record</Kicker>
-            <div>
-              <h4 className="headline mt-1 text-headline-sm">Interests</h4>
-              <ul className="en-dash-list mt-2 text-small">
-                {person.interests.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+            {person.interests.length > 0 ? (
+              <div>
+                <h4 className="headline mt-1 text-headline-sm">Interests</h4>
+                <ul className="en-dash-list mt-2 text-small">
+                  {person.interests.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
             <div>
               <h4 className="headline mt-5 text-headline-sm sm:mt-1 lg:mt-5">Strengths</h4>
               <ul className="en-dash-list mt-2 text-small">

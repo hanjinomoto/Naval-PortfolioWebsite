@@ -58,7 +58,6 @@ export function ProjectFeature({ project, plate, continuedLabel, featured = fals
         )}
         <figcaption className="mt-4 border-t border-ink pt-2 text-small italic text-ink-brown">
           <span className="kicker mr-1 not-italic text-ink">Plate {plate}:</span> {project.title}.
-          {project.image ? null : " Illustration withheld pending publication."}
         </figcaption>
       </figure>
 
@@ -66,7 +65,7 @@ export function ProjectFeature({ project, plate, continuedLabel, featured = fals
       <div className="lg:col-span-7">
         {featured ? <span className="ribbon">Featured Project</span> : null}
         <Kicker dash className="mt-4">
-          Academic Project · <span className="tabular">{project.period}</span>
+          {project.category} · <span className="tabular">{project.period}</span>
         </Kicker>
         <h3 id={titleId} className="headline mt-2 text-headline-lg">
           {project.title}

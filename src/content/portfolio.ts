@@ -48,6 +48,7 @@ export type Organization = {
 
 export type Project = {
   id: string;
+  category: string;
   title: string;
   subtitle?: string;
   client?: string;
@@ -124,11 +125,8 @@ export const portfolio: Portfolio = {
       "Beyond the classroom, Jertz is Secretary of the UST Salinggawi Dance Troupe, balancing intensive daily training with academics and with the group's paperwork, and has performed at events such as CCP Pasinaya. Jertz has also worked as a stage manager, calling cues and coordinating with contestants at the Montalban Festival 2025 Street Dance Competition and at Araw ng Kagitingan.",
       "Jertz hopes to bring these skills and teamwork to an organization that values honest service, contributing to its success while continuing to grow professionally and personally.",
     ],
-    interests: [
-      "Business analytics",
-      "Information systems",
-      "Dance and the performing arts",
-    ],
+    // Not stated on the CV. Add the owner's own interests here; the list is hidden while empty.
+    interests: [],
     strengths: [
       "Teamwork and collaboration",
       "Organizational leadership",
@@ -236,6 +234,7 @@ export const portfolio: Portfolio = {
   projects: [
     {
       id: "e-recruit",
+      category: "Academic Project", // CV heading: "Academic Project Experience"
       title: "E-Recruit",
       subtitle: "A Web-Based Employee & Recruitment Management System",
       client: "6R Diamond International Cargo Logistics Inc.",

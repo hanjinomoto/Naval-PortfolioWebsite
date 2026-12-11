@@ -37,11 +37,11 @@ export function Achievements() {
     .filter((e) => Boolean(e.honors))
     .map((e) => ({
       key: `honours-${e.id}`,
-      kicker: "Academic Honours",
+      kicker: "Academic Honors",
       title: e.honors ?? "",
       issuer: `${e.degree}, ${e.school}`,
       date: `${e.start} – ${e.end}`,
-      stamp: "Honours",
+      stamp: "Honors",
     }));
 
   const trainings: Clip[] = portfolio.trainings.map((t) => ({

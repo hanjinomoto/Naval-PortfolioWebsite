@@ -1,5 +1,4 @@
 import { portfolio } from "@/content/portfolio";
-import { sectionMeta } from "@/components/site";
 import { Kicker } from "@/components/ui/Kicker";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -34,13 +33,6 @@ export function Organizations() {
                   <li key={h}>{h}</li>
                 ))}
               </ul>
-              <p className="mt-5 text-small italic text-ink-faded">
-                See also stage-management work in{" "}
-                <a href="#experience" className="link-ink not-italic">
-                  Section {sectionMeta("experience").letter}, Experience
-                </a>
-                .
-              </p>
             </article>
 
             <aside aria-label={`${org.name} at a glance`} className="flex flex-col gap-8 lg:col-span-5">
