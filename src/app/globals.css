@@ -19,6 +19,14 @@
   --color-library-raised: #2a241d;
   --color-candle: #c2a66b;
 
+  /* House accents (intro-design-spec §B.1). Gold is a fill colour on light
+     surfaces and a text colour on dark ones only; see the contrast table. */
+  --color-house-gold: #ecb939; /* fills; text on dark only (never on parchment) */
+  --color-house-antique: #b58a35; /* decorative lines on light; text on dark */
+  --color-house-charcoal: #1c1b18; /* ribbon and seal grounds */
+  --color-house-cream: #f2e8d5; /* text on charcoal */
+  --color-house-brown: #493727; /* text and outlines on light (8.75:1) */
+
   /* Type scale */
   --text-masthead: clamp(2.75rem, 9vw, 7.5rem);
   --text-masthead--line-height: 0.9;
@@ -295,6 +303,16 @@
     border-bottom: 1px solid var(--color-ink);
   }
 
+  /* Masthead only: the double rule with a gold thread in the gap (§B.3). */
+  .rule-double-house {
+    display: block;
+    height: 8px;
+    border-top: 4px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-ink);
+    background: linear-gradient(var(--color-house-antique), var(--color-house-antique)) center / 100%
+      1px no-repeat;
+  }
+
   /* Links */
   .link-ink {
     color: var(--color-ink);
@@ -464,6 +482,23 @@
     clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
   }
 
+  /* House ribbon: charcoal ground, gold text (9.49:1), same notch as .ribbon. */
+  .ribbon-house {
+    display: inline-block;
+    background: var(--color-house-charcoal);
+    color: var(--color-house-gold);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-variant-caps: all-small-caps;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.14em;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0.5rem 1.75rem;
+    box-shadow: inset 0 1px 0 rgba(236, 185, 57, 0.35), inset 0 -1px 0 rgba(236, 185, 57, 0.35);
+    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+  }
+
   /* Stamp (one style only) */
   .stamp {
     display: inline-block;
@@ -493,6 +528,59 @@
   .wax-seal svg {
     opacity: 0.7;
     filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.45));
+  }
+
+  /* Gold-and-black house wax seal (§B.3 Contact). */
+  .wax-seal-house {
+    position: relative;
+    background: radial-gradient(circle at 35% 30%, #f7d36a, #ecb939 45%, #b58a35 80%, #6e5016);
+    box-shadow:
+      inset 0 0 0 1px rgba(28, 27, 24, 0.35),
+      inset 0 -3px 6px rgba(73, 55, 39, 0.5),
+      0 3px 8px rgba(0, 0, 0, 0.5);
+    color: var(--color-house-charcoal);
+  }
+  .wax-seal-house::after {
+    content: "";
+    position: absolute;
+    inset: 11%;
+    border: 2px solid var(--color-house-charcoal);
+    border-radius: 50%;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+  .wax-seal-house svg {
+    opacity: 0.85;
+    filter: drop-shadow(0 1px 0 rgba(255, 240, 200, 0.5));
+  }
+
+  /* Gold recognition rosette on the honours clipping (§B.3 Achievements). */
+  .seal-recognition {
+    position: absolute;
+    top: -0.875rem;
+    right: -0.5rem;
+    width: 60px;
+    height: auto;
+    transform: rotate(-8deg);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(23, 23, 23, 0.3));
+  }
+
+  /* Folded gold corner on training clippings. Decorative only. */
+  .clip-corner-gold::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(
+      to bottom left,
+      var(--color-house-antique) calc(50% - 1px),
+      var(--color-house-brown) calc(50% - 1px)
+    );
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+    pointer-events: none;
   }
 
   /* Library band (spec §2.1, §5) */

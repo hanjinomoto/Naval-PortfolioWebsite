@@ -1,4 +1,5 @@
 import { portfolio } from "@/content/portfolio";
+import { SKILLS_DECK } from "@/content/house";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -19,12 +20,12 @@ export function Skills() {
         sectionId="skills"
         headingId="skills-title"
         title="Skills"
-        deck="Competencies as listed on the curriculum vitae."
+        deck={SKILLS_DECK}
       />
 
       <div className="border border-ink">
         <p
-          className="headline bg-ink px-4 py-2 text-center text-[1.5rem] leading-tight text-parchment sm:text-[1.75rem]"
+          className="headline bg-ink px-4 py-2 text-center text-[1.5rem] leading-tight text-house-gold sm:text-[1.75rem]"
         >
           Classifieds: Skills &amp; Competencies
         </p>
@@ -34,7 +35,7 @@ export function Skills() {
               <h3 className="headline text-headline-sm">
                 {FLAVOUR[group.id] ? (
                   <>
-                    <span className="block text-ink-faded text-[1rem] tracking-[0.06em]">
+                    <span className="block text-gilt-ink text-[1rem] tracking-[0.06em]">
                       {FLAVOUR[group.id]}:
                     </span>{" "}
                     {group.title}
@@ -47,7 +48,7 @@ export function Skills() {
                 {group.items.map((item, i) => (
                   <li key={item} className="inline">
                     {i > 0 ? (
-                      <span aria-hidden="true" className="px-1.5 text-[0.6em] align-middle text-gilt">
+                      <span aria-hidden="true" className="px-1.5 text-[0.6em] align-middle text-house-antique">
                         ■
                       </span>
                     ) : null}

@@ -1,4 +1,7 @@
+import { Fragment } from "react";
 import { portfolio } from "@/content/portfolio";
+import { houseNotes } from "@/content/house";
+import { HufflepuffEmblem } from "@/components/ui/HufflepuffEmblem";
 import { Kicker } from "@/components/ui/Kicker";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -105,6 +108,47 @@ export function About() {
           </div>
         </aside>
       </div>
+
+      {/* House notes: "A Heart of Dedication" (intro-design-spec §B.3) */}
+      <article
+        aria-labelledby="about-house-title"
+        className="mt-12 grid grid-cols-1 gap-6 border-t border-rule-soft pt-10 lg:mt-16 lg:grid-cols-12 lg:gap-8 lg:pt-12"
+      >
+        <div className="flex items-center gap-4 lg:col-span-3 lg:flex-col lg:items-start lg:gap-3">
+          <HufflepuffEmblem
+            uid="about-house-emblem"
+            variant="duo"
+            className="h-16 w-[54px] lg:h-24 lg:w-20"
+          />
+          <Kicker dash>{houseNotes.kicker}</Kicker>
+        </div>
+
+        <div className="lg:col-span-9">
+          <h3 id="about-house-title" className="headline text-headline-md">
+            {houseNotes.title}
+          </h3>
+          <p className="deck mt-3">{houseNotes.deck}</p>
+          <div className="col-text mt-5 border-l-2 border-house-antique pl-5 sm:pl-6">
+            {houseNotes.body.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+          <ul className="kicker mt-6 text-gilt-ink" aria-label={houseNotes.valuesLabel}>
+            {houseNotes.values.map((value, i) => (
+              <Fragment key={value}>
+                <li className="inline">
+                  {i > 0 ? (
+                    <span aria-hidden="true" className="px-2 text-[0.6em] align-middle text-house-antique">
+                      ■
+                    </span>
+                  ) : null}
+                  {value}
+                </li>{" "}
+              </Fragment>
+            ))}
+          </ul>
+        </div>
+      </article>
     </Section>
   );
 }

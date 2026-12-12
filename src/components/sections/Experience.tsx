@@ -1,4 +1,5 @@
 import { portfolio, type Experience as ExperienceEntry } from "@/content/portfolio";
+import { COORDINATION_KICKER } from "@/content/house";
 import { Kicker } from "@/components/ui/Kicker";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -9,6 +10,11 @@ const CATEGORY_LABEL: Record<ExperienceEntry["category"], string> = {
   work: "Work Experience",
   immersion: "Work Immersion",
 };
+
+/** True when the CV highlights for an entry mention coordinating with others. */
+function involvesCoordination(entry: ExperienceEntry): boolean {
+  return entry.highlights.some((h) => /coordinat/i.test(h));
+}
 
 /** Experience as a dispatch timeline (design-spec §3.15). */
 export function Experience() {
@@ -54,6 +60,12 @@ export function Experience() {
                   className="absolute top-2 -left-[4px] hidden h-[7px] w-[7px] rotate-45 bg-gilt sm:block"
                 />
                 <Kicker>{CATEGORY_LABEL[entry.category]}</Kicker>
+                {involvesCoordination(entry) ? (
+                  <p className="kicker mt-1 flex items-center gap-2 text-[0.8125rem] text-gilt-ink">
+                    <span aria-hidden="true" className="inline-block h-px w-4 bg-house-antique" />
+                    {COORDINATION_KICKER}
+                  </p>
+                ) : null}
                 <h3 id={`exp-${entry.id}`} className="headline mt-1 text-headline-sm">
                   {entry.role}
                 </h3>

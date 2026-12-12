@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { EB_Garamond, League_Gothic, UnifrakturMaguntia } from "next/font/google";
 import { portfolio } from "@/content/portfolio";
 import { PUBLICATION } from "@/components/site";
+import { INTRO_SEEN_KEY } from "@/components/intro/introBus";
 import "./globals.css";
+import "@/components/intro/intro.css";
 
 const unifraktur = UnifrakturMaguntia({
   weight: "400",
@@ -25,6 +27,13 @@ const ebGaramond = EB_Garamond({
   display: "swap",
   variable: "--font-eb-garamond",
 });
+
+/**
+ * Pre-paint intro gate (intro-design-spec §A.1): hides the portfolio before
+ * first paint when the opening intro will show, so it never flashes. Without
+ * JS the class is never added and the portfolio renders normally.
+ */
+const INTRO_GATE_SCRIPT = `try{var q=new URLSearchParams(location.search).get("intro");if(sessionStorage.getItem("${INTRO_SEEN_KEY}")!=="1"&&!location.hash&&q!=="0"){var d=document.documentElement;d.classList.add("intro-pending");setTimeout(function(){if(!window.__introMounted)d.classList.remove("intro-pending")},5000)}}catch(e){}`;
 
 const title = `${portfolio.person.fullName} | ${PUBLICATION.name}`;
 const description = portfolio.person.intro;
@@ -65,7 +74,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       className={`${unifraktur.variable} ${leagueGothic.variable} ${ebGaramond.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE_SCRIPT }} />
+      </head>
       <body className="bg-parchment font-serif text-ink antialiased">{children}</body>
     </html>
   );

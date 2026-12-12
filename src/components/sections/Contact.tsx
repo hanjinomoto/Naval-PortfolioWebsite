@@ -1,6 +1,7 @@
 import { ExternalLink, Github, Linkedin, Mail } from "lucide-react";
 import { portfolio } from "@/content/portfolio";
 import { PUBLICATION } from "@/components/site";
+import { CONTACT_SEAL_KICKER } from "@/content/house";
 import { Kicker } from "@/components/ui/Kicker";
 import { Ornament } from "@/components/ui/Ornament";
 import { Seal } from "@/components/ui/Seal";
@@ -55,12 +56,21 @@ export function Contact() {
           <div className="envelope-flap hidden sm:block" aria-hidden="true">
             <span />
           </div>
+          {/* Charcoal twine across the envelope, behind the seal (>=640 only). */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-[var(--flap-h)] hidden h-[6px] -translate-y-1/2 bg-house-charcoal sm:block"
+          />
           <div className="relative flex justify-center pt-6 sm:absolute sm:inset-x-0 sm:top-[var(--flap-h)] sm:-translate-y-1/2 sm:pt-0">
-            <Seal uid="contact-seal" />
+            <Seal uid="contact-seal" variant="house" />
           </div>
 
           <div className="relative px-6 pb-8 pt-6 sm:px-10 sm:pt-[calc(var(--flap-h)+3.5rem)] sm:pb-10">
-            <Kicker>Address Block</Kicker>
+            <p className="kicker flex items-center gap-2 text-[0.8125rem] text-house-brown">
+              <span aria-hidden="true" className="inline-block h-px w-6 bg-house-antique" />
+              {CONTACT_SEAL_KICKER}
+            </p>
+            <Kicker className="mt-2">Address Block</Kicker>
             <p className="mt-2 text-lg italic text-ink-brown">
               To: {person.fullName}, care of {PUBLICATION.name}, {person.location}
             </p>

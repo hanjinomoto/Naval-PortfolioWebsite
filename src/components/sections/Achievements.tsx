@@ -1,6 +1,7 @@
 import { portfolio, type Training } from "@/content/portfolio";
 import { cn } from "@/components/site";
 import { Kicker } from "@/components/ui/Kicker";
+import { RecognitionSeal } from "@/components/ui/RecognitionSeal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -65,17 +66,15 @@ export function Achievements() {
 
       <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
         {clips.map((clip, i) => (
-          <li key={clip.key} className={cn("clipping", LAYOUT[i % LAYOUT.length])}>
+          <li
+            key={clip.key}
+            className={cn("clipping", !clip.stamp && "clip-corner-gold", LAYOUT[i % LAYOUT.length])}
+          >
             <article aria-labelledby={`clip-${clip.key}`}>
-              <div className="flex items-start justify-between gap-4">
-                <Kicker>{clip.kicker}</Kicker>
-                {clip.stamp ? (
-                  <span className="stamp shrink-0" aria-hidden="true">
-                    {clip.stamp}
-                  </span>
-                ) : null}
-              </div>
-              <h3 id={`clip-${clip.key}`} className="headline mt-2 text-headline-sm">
+              {/* Gold recognition seal replaces the red stamp (intro-design-spec §B.3). */}
+              {clip.stamp ? <RecognitionSeal label={clip.stamp} /> : null}
+              <Kicker className={clip.stamp ? "pr-14" : undefined}>{clip.kicker}</Kicker>
+              <h3 id={`clip-${clip.key}`} className={cn("headline mt-2 text-headline-sm", clip.stamp && "pr-12")}>
                 {clip.title}
               </h3>
               <p className="mt-2 text-small text-ink-brown">{clip.issuer}</p>

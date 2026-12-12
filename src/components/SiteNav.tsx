@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { PUBLICATION, SECTIONS, cn } from "@/components/site";
+import { replayIntro } from "@/components/intro/introBus";
 
 const PANEL_ID = "mobile-sections";
 
@@ -159,6 +160,21 @@ export function SiteNav() {
               </a>
             </li>
           ))}
+          <li>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                replayIntro();
+              }}
+              className="flex min-h-12 w-full cursor-pointer items-center gap-4 text-left text-ink hover:text-gilt-ink"
+            >
+              <span aria-hidden="true" className="headline w-5 text-[1.25rem] text-gilt-ink">
+                ✦
+              </span>
+              <span className="kicker">Replay the intro</span>
+            </button>
+          </li>
         </ul>
       </div>
     </nav>

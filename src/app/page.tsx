@@ -1,4 +1,5 @@
 import { Footer } from "@/components/Footer";
+import { Intro } from "@/components/intro/Intro";
 import { Masthead } from "@/components/Masthead";
 import { SiteNav } from "@/components/SiteNav";
 import { About } from "@/components/sections/About";
@@ -15,28 +16,31 @@ import { Ornament } from "@/components/ui/Ornament";
 export default function HomePage() {
   return (
     <>
-      <a href="#main" className="skip-link">
-        Skip to main content
-      </a>
-      <Masthead />
-      <SiteNav />
-      <main id="main" tabIndex={-1}>
-        <FrontPage />
-        <Ornament />
-        <About />
-        <Education />
-        <Skills />
-        <Ornament />
-        <Experience />
-        <Ornament />
-        <Organizations />
-        <Ornament />
-        <Projects />
-        <Ornament />
-        <Achievements />
-        <Contact />
-      </main>
-      <Footer />
+      <Intro />
+      <div id="site">
+        <a href="#main" className="skip-link">
+          Skip to main content
+        </a>
+        <Masthead />
+        <SiteNav />
+        <main id="main" tabIndex={-1}>
+          <FrontPage />
+          <Ornament />
+          <About />
+          <Education />
+          <Skills />
+          <Ornament />
+          <Experience />
+          <Ornament />
+          <Organizations />
+          <Ornament />
+          <Projects />
+          <Ornament />
+          <Achievements />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }

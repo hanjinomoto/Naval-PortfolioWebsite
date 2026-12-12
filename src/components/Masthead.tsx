@@ -1,6 +1,10 @@
+import { Map as MapIcon } from "lucide-react";
 import { EDITION_YEAR, LAST_UPDATED, PUBLICATION } from "@/components/site";
 import { portfolio } from "@/content/portfolio";
 import { Emblem } from "@/components/ui/Emblem";
+import { HouseSeal } from "@/components/ui/HouseSeal";
+import { HufflepuffEmblem } from "@/components/ui/HufflepuffEmblem";
+import { ReplayIntroButton } from "@/components/ui/ReplayIntroButton";
 
 const city = portfolio.person.location.split(",")[0]?.trim() ?? portfolio.person.location;
 
@@ -10,9 +14,19 @@ export function Masthead() {
     <header id="masthead" className="page-container pt-4 sm:pt-6">
       {/* Meta strip */}
       <div className="grid grid-cols-1 items-center border-y border-ink py-1.5 text-micro text-ink-faded lg:grid-cols-3 [&>p]:mt-0">
-        <p className="kicker hidden text-[0.8125rem] lg:block">Vol. I · No. 1</p>
-        <p className="kicker text-center text-[0.8125rem] lg:border-x lg:border-rule-soft">
-          {city} Edition · Portfolio Issue <span className="tabular">{EDITION_YEAR}</span>
+        <p className="kicker hidden items-center gap-x-1.5 text-[0.8125rem] lg:flex">
+          <span>Vol. I · No. 1</span>
+          <span aria-hidden="true">·</span>
+          <ReplayIntroButton className="kicker link-ink inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[0.8125rem]">
+            <MapIcon size={14} aria-hidden="true" />
+            Replay the intro
+          </ReplayIntroButton>
+        </p>
+        <p className="kicker flex items-center justify-center gap-1.5 text-center text-[0.8125rem] lg:border-x lg:border-rule-soft">
+          <HufflepuffEmblem uid="mast-meta-emblem" variant="duo" simplified className="h-[14px] w-[12px]" />
+          <span>
+            {city} Edition · Portfolio Issue <span className="tabular">{EDITION_YEAR}</span>
+          </span>
         </p>
         <p className="kicker text-center text-[0.8125rem] lg:text-right">
           Last Updated{" "}
@@ -31,25 +45,21 @@ export function Masthead() {
           className="hidden h-14 w-14 text-ink lg:block xl:h-[72px] xl:w-[72px]"
         />
         <p className="masthead-title text-center text-ink">{PUBLICATION.name}</p>
-        <Emblem
-          uid="mast-right"
-          showInitials
-          className="hidden h-14 w-14 text-ink lg:block xl:h-[72px] xl:w-[72px]"
-        />
+        <HouseSeal uid="mast-house" className="hidden h-14 w-14 lg:grid xl:h-[72px] xl:w-[72px]" />
       </div>
 
       {/* Tagline */}
       <p className="pb-4 text-center text-base italic text-ink-brown sm:text-deck">
-        <span aria-hidden="true" className="text-gilt">
+        <span aria-hidden="true" className="text-house-antique">
           —❦—{" "}
         </span>
         {PUBLICATION.tagline}
-        <span aria-hidden="true" className="text-gilt">
+        <span aria-hidden="true" className="text-house-antique">
           {" "}—❦—
         </span>
       </p>
 
-      <span className="rule-double" aria-hidden="true" />
+      <span className="rule-double-house" aria-hidden="true" />
     </header>
   );
 }

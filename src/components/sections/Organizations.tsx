@@ -1,4 +1,5 @@
 import { portfolio } from "@/content/portfolio";
+import { ORGANIZATION_RIBBONS } from "@/content/house";
 import { Kicker } from "@/components/ui/Kicker";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -21,6 +22,9 @@ export function Organizations() {
               aria-labelledby={`org-${org.id}`}
               className="lg:col-span-7 lg:border-r lg:border-rule-soft lg:pr-8"
             >
+              {ORGANIZATION_RIBBONS[org.id] ? (
+                <p className="ribbon-house mb-4">{ORGANIZATION_RIBBONS[org.id]}</p>
+              ) : null}
               <Kicker dash>Society Pages</Kicker>
               <h3 id={`org-${org.id}`} className="headline mt-2 text-headline-md">
                 {org.name}
