@@ -1,10 +1,8 @@
-import { Map as MapIcon } from "lucide-react";
 import { EDITION_YEAR, LAST_UPDATED, PUBLICATION } from "@/components/site";
 import { portfolio } from "@/content/portfolio";
 import { Emblem } from "@/components/ui/Emblem";
 import { HouseSeal } from "@/components/ui/HouseSeal";
 import { HufflepuffEmblem } from "@/components/ui/HufflepuffEmblem";
-import { ReplayIntroButton } from "@/components/ui/ReplayIntroButton";
 
 const city = portfolio.person.location.split(",")[0]?.trim() ?? portfolio.person.location;
 
@@ -16,11 +14,6 @@ export function Masthead() {
       <div className="grid grid-cols-1 items-center border-y border-ink py-1.5 text-micro text-ink-faded lg:grid-cols-3 [&>p]:mt-0">
         <p className="kicker hidden items-center gap-x-1.5 text-[0.8125rem] lg:flex">
           <span>Vol. I · No. 1</span>
-          <span aria-hidden="true">·</span>
-          <ReplayIntroButton className="kicker link-ink inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[0.8125rem]">
-            <MapIcon size={14} aria-hidden="true" />
-            Replay the intro
-          </ReplayIntroButton>
         </p>
         <p className="kicker flex items-center justify-center gap-1.5 text-center text-[0.8125rem] lg:border-x lg:border-rule-soft">
           <HufflepuffEmblem uid="mast-meta-emblem" variant="duo" simplified className="h-[14px] w-[12px]" />

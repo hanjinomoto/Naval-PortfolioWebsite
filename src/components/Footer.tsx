@@ -1,7 +1,6 @@
-import { ArrowUp, Map as MapIcon } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { EDITION_YEAR, PUBLICATION } from "@/components/site";
 import { portfolio } from "@/content/portfolio";
-import { ReplayIntroButton } from "@/components/ui/ReplayIntroButton";
 
 /** Colophon strip (design-spec §3.20). */
 export function Footer() {
@@ -13,15 +12,9 @@ export function Footer() {
         <p className="kicker sm:text-left">
           <span className="tabular">© {EDITION_YEAR}</span> {fullName}
         </p>
-        <div className="flex flex-col items-center gap-3 sm:border-x sm:border-rule-soft sm:px-3">
-          <p className="kicker">
-            {PUBLICATION.name} · {location}
-          </p>
-          <ReplayIntroButton className="btn-secondary cursor-pointer">
-            <MapIcon size={16} aria-hidden="true" />
-            Replay the intro
-          </ReplayIntroButton>
-        </div>
+        <p className="kicker sm:border-x sm:border-rule-soft sm:px-3">
+          {PUBLICATION.name} · {location}
+        </p>
         <p className="sm:text-right">
           <a
             href="#front-page"

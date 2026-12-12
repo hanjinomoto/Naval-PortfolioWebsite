@@ -1,42 +1,13 @@
-import { ArrowDown, Download } from "lucide-react";
+import { Download, ZoomIn } from "lucide-react";
 import { portfolio } from "@/content/portfolio";
-import { sectionMeta } from "@/components/site";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { Kicker } from "@/components/ui/Kicker";
 
-/** Front page lead story (design-spec §4, row 2). Holds the page's only <h1>. */
+/** Front page lead story. Holds the page's only <h1>; the section panels follow in FrontIndex. */
 export function FrontPage() {
-  const { person, cv, projects, education, experience, organizations } = portfolio;
-  const featured = projects[0];
-  const university = education[0];
-  const latestDispatch = experience[0];
-  const society = organizations[0];
-
-  const teasers = [
-    university && {
-      href: "#education",
-      kicker: `Section ${sectionMeta("education").letter} · Education`,
-      title: university.school,
-      line: university.specialization
-        ? `${university.degree}, ${university.specialization}`
-        : university.degree,
-    },
-    latestDispatch && {
-      href: "#experience",
-      kicker: `Section ${sectionMeta("experience").letter} · Experience`,
-      title: latestDispatch.role,
-      line: latestDispatch.organization ?? "",
-    },
-    society && {
-      href: "#organizations",
-      kicker: `Section ${sectionMeta("organizations").letter} · Organizations`,
-      title: society.name,
-      line: `${society.role}, ${society.period}`,
-    },
-  ].filter((t): t is { href: string; kicker: string; title: string; line: string } => Boolean(t));
-
+  const { person, cv } = portfolio;
   return (
-    <section id="front-page" aria-labelledby="front-page-title" className="pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pb-24">
+    <section id="front-page" aria-labelledby="front-page-title" className="pt-6 pb-10 sm:pt-8 lg:pb-12">
       <div className="page-container">
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-6 lg:grid-cols-12">
           {/* Headline block */}
@@ -63,7 +34,7 @@ export function FrontPage() {
                 eager
                 leadIn="Pictured:"
                 caption={`${person.fullName}, ${person.location}.`}
-                className="mx-auto w-full max-w-[360px] sm:max-w-none"
+                className="mx-auto w-full max-w-[300px] sm:max-w-[320px]"
               />
             ) : (
               <FramedPhoto
@@ -74,7 +45,7 @@ export function FrontPage() {
                 height={750}
                 leadIn="Pictured:"
                 caption={person.fullName}
-                className="mx-auto w-full max-w-[360px] sm:max-w-none"
+                className="mx-auto w-full max-w-[300px] sm:max-w-[320px]"
               />
             )}
           </div>
@@ -87,33 +58,10 @@ export function FrontPage() {
               Filed from {person.location}
             </p>
 
-            {featured ? (
-              <article aria-labelledby="featured-story-title" className="mt-6">
-                <Kicker>Featured Story · {featured.period}</Kicker>
-                <h2 id="featured-story-title" className="headline mt-2 text-headline-md">
-                  {featured.title}
-                  {featured.subtitle ? (
-                    <span className="sr-only">: </span>
-                  ) : null}
-                  {featured.subtitle ? (
-                    <span className="block text-headline-sm text-ink-brown">{featured.subtitle}</span>
-                  ) : null}
-                </h2>
-                <p className="drop-cap measure mt-4">{featured.summary}</p>
-                <p className="mt-3 text-small italic text-ink-faded">
-                  Continued in{" "}
-                  <a href="#projects" className="link-ink tap-inline not-italic">
-                    Section {sectionMeta("projects").letter}, Projects
-                  </a>
-                  .
-                </p>
-              </article>
-            ) : null}
-
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href="#about" className="btn-primary">
                 Read My Story
-                <ArrowDown size={18} aria-hidden="true" />
+                <ZoomIn size={18} aria-hidden="true" />
               </a>
               {cv ? (
                 <a href={cv.href} download={cv.fileName} className="btn-secondary">
@@ -125,34 +73,6 @@ export function FrontPage() {
           </div>
         </div>
 
-        {/* In This Issue */}
-        {teasers.length > 0 ? (
-          <aside aria-labelledby="in-this-issue" className="mt-12 border-t-2 border-ink pt-3 lg:mt-16">
-            <h2 id="in-this-issue" className="kicker text-ink-faded">
-              In This Issue
-            </h2>
-            <ul className="mt-4 grid grid-cols-1 lg:grid-cols-3">
-              {teasers.map((t, i) => (
-                <li
-                  key={t.href}
-                  className={
-                    i > 0
-                      ? "mt-4 border-t border-rule-soft pt-4 lg:mt-0 lg:border-t-0 lg:border-l lg:px-8 lg:pt-0 lg:last:pr-0"
-                      : "lg:pr-8"
-                  }
-                >
-                  <p className="kicker text-gilt-ink">{t.kicker}</p>
-                  <h3 className="headline mt-1 text-headline-sm">
-                    <a href={t.href} className="tap-inline hover:text-gilt-ink hover:underline hover:decoration-1 hover:underline-offset-4">
-                      {t.title}
-                    </a>
-                  </h3>
-                  {t.line ? <p className="mt-1 text-small text-ink-brown">{t.line}</p> : null}
-                </li>
-              ))}
-            </ul>
-          </aside>
-        ) : null}
       </div>
     </section>
   );

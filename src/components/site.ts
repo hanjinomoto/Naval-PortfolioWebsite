@@ -21,6 +21,9 @@ export const SECTIONS: SectionMeta[] = [
   { id: "contact", letter: "I", label: "Contact", page: 9 },
 ];
 
+/** Sections that open in the zoom reader (everything but the front page). */
+export const READER_SECTIONS: SectionMeta[] = SECTIONS.filter((s) => s.id !== "front-page");
+
 export function sectionMeta(id: string): SectionMeta {
   const meta = SECTIONS.find((s) => s.id === id);
   if (!meta) throw new Error(`Unknown section id: ${id}`);

@@ -281,7 +281,8 @@ export const portfolio: Portfolio = {
       ],
       technologies: [], // CV names none (game engine, language). See content-review.md
       links: [], // [ADD LINK]
-      image: null, // [ADD SCREENSHOT]
+      image: null,
+      video: "/NevermoreAcademy.mp4",
     },
     {
       id: "e-recruit",

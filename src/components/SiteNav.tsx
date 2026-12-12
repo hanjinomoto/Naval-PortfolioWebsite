@@ -3,34 +3,14 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { PUBLICATION, SECTIONS, cn } from "@/components/site";
-import { replayIntro } from "@/components/intro/introBus";
 
 const PANEL_ID = "mobile-sections";
 
 /** Sticky section navigation with a mobile "Sections" menu (design-spec §3.2). */
 export function SiteNav() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
   const [compact, setCompact] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
-
-  // Highlight the section currently in the reading band.
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-35% 0px -60% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
 
   // Fade in the compact title once the masthead has scrolled away.
   useEffect(() => {
@@ -110,11 +90,9 @@ export function SiteNav() {
               <li>
                 <a
                   href={`#${s.id}`}
-                  aria-current={active === s.id ? "true" : undefined}
                   className={cn(
                     "kicker inline-flex min-h-11 items-center px-1 text-ink tracking-[0.06em] transition-colors duration-200 xl:tracking-[0.12em]",
                     "underline-offset-[6px] hover:text-gilt-ink hover:underline hover:decoration-1",
-                    "aria-[current=true]:font-bold aria-[current=true]:underline aria-[current=true]:decoration-2 aria-[current=true]:decoration-ink",
                   )}
                 >
                   {s.label}
@@ -150,8 +128,7 @@ export function SiteNav() {
               <a
                 href={`#${s.id}`}
                 onClick={closeMenu}
-                aria-current={active === s.id ? "true" : undefined}
-                className="flex min-h-12 items-center gap-4 text-ink aria-[current=true]:font-bold aria-[current=true]:underline aria-[current=true]:underline-offset-[6px]"
+                className="flex min-h-12 items-center gap-4 text-ink"
               >
                 <span aria-hidden="true" className="headline w-5 text-[1.25rem] text-gilt-ink">
                   {s.letter}
@@ -160,21 +137,6 @@ export function SiteNav() {
               </a>
             </li>
           ))}
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                replayIntro();
-              }}
-              className="flex min-h-12 w-full cursor-pointer items-center gap-4 text-left text-ink hover:text-gilt-ink"
-            >
-              <span aria-hidden="true" className="headline w-5 text-[1.25rem] text-gilt-ink">
-                ✦
-              </span>
-              <span className="kicker">Replay the intro</span>
-            </button>
-          </li>
         </ul>
       </div>
     </nav>

@@ -82,6 +82,8 @@
     /* Keeps anchor targets and keyboard-focused elements clear of the sticky
        section nav (56px / 64px tall), WCAG 2.4.11. */
     scroll-padding-top: 72px;
+    /* Keeps the layout still when the zoom reader locks page scrolling. */
+    scrollbar-gutter: stable;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -681,6 +683,126 @@
   .skip-link:focus-visible {
     transform: none;
   }
+}
+
+/* ------------------------------------------------------------------
+   Zoom reader: the front page is the whole issue at a glance; each
+   section panel zooms open into the full article.
+   ------------------------------------------------------------------ */
+html.reading {
+  overflow: hidden;
+}
+
+.zoom-paper-hidden {
+  visibility: hidden;
+}
+
+.zoom-reader {
+  position: fixed;
+  inset: 0;
+  z-index: 45; /* above the sticky nav (40), below the paper grain (50) */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.zoom-reader[hidden] {
+  display: none;
+}
+
+.zoom-sheet {
+  min-height: 100%;
+  background-color: var(--color-parchment);
+  outline: none;
+}
+
+.zoom-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: var(--color-paper-aged);
+  border-bottom: 2px solid var(--color-ink);
+}
+
+/* Hairline newspaper grid: 1px gaps over a rule-coloured ground. */
+.zoom-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background-color: var(--color-rule-soft);
+  border: 1px solid var(--color-rule-soft);
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .zoom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zoom-grid > [data-zoom-card="about"],
+  .zoom-grid > [data-zoom-card="contact"] {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 1024px) {
+  .zoom-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.zoom-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1rem;
+  background-color: var(--color-parchment);
+  cursor: zoom-in;
+  transition: background-color 200ms var(--ease-editorial);
+}
+@media (min-width: 1024px) {
+  .zoom-card {
+    padding: 1.5rem 1.5rem 1.125rem;
+  }
+}
+.zoom-card-dark {
+  background-color: var(--color-library);
+}
+.zoom-card:hover {
+  background-color: var(--color-paper-fresh);
+}
+.zoom-card-dark:hover {
+  background-color: var(--color-library-raised);
+}
+.zoom-card-more {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.zoom-card > div:has(+ .zoom-card-more) {
+  margin-bottom: 1rem;
+}
+.zoom-card:hover .zoom-card-more {
+  color: var(--color-ink);
+}
+.zoom-card-dark:hover .zoom-card-more {
+  color: var(--color-parchment);
+}
+.zoom-card-link {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.zoom-card:hover .zoom-card-link {
+  text-decoration-line: underline;
+}
+/* The headline link covers the whole panel. */
+.zoom-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.zoom-card-link:focus-visible {
+  outline: none;
+}
+.zoom-card:has(.zoom-card-link:focus-visible) {
+  outline: 3px solid var(--color-ink);
+  outline-offset: -3px;
+}
+.zoom-card-dark:has(.zoom-card-link:focus-visible) {
+  outline-color: var(--color-house-gold);
 }
 
 /* ------------------------------------------------------------------
