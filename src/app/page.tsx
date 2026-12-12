@@ -12,6 +12,7 @@ import { Organizations } from "@/components/sections/Organizations";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { FrontIndex } from "@/components/zoom/FrontIndex";
+import { FrontSpread } from "@/components/zoom/FrontSpread";
 import { ZoomReader } from "@/components/zoom/ZoomReader";
 
 export default function HomePage() {
@@ -21,17 +22,28 @@ export default function HomePage() {
       <div id="site">
         <ZoomReader
           front={
-            <>
-              <a href="#main" className="skip-link">
-                Skip to main content
+            // On wide screens the front page is an open newspaper: masthead and
+            // lead story on the left page, the issue's panels on the right.
+            <main id="main" tabIndex={-1} className="zoom-desk">
+              <a href="#front-page" className="skip-link">
+                Skip to the lead story
               </a>
-              <Masthead />
-              <SiteNav />
-              <main id="main" tabIndex={-1}>
-                <FrontPage />
-                <FrontIndex />
-              </main>
-            </>
+              <FrontSpread
+                left={
+                  <>
+                    <Masthead />
+                    <SiteNav />
+                    <FrontPage />
+                  </>
+                }
+                right={
+                  <>
+                    <FrontIndex />
+                    <Footer />
+                  </>
+                }
+              />
+            </main>
           }
           sections={{
             about: <About />,
@@ -43,7 +55,7 @@ export default function HomePage() {
             achievements: <Achievements />,
             contact: <Contact />,
           }}
-          footer={<Footer />}
+          footer={null}
         />
       </div>
     </>

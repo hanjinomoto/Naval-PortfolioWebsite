@@ -72,7 +72,7 @@ export function SiteNav() {
           tabIndex={compact ? undefined : -1}
           aria-hidden={compact ? undefined : true}
           className={cn(
-            "headline absolute left-12 hidden min-h-11 items-center text-[1.25rem] leading-none text-ink transition-opacity duration-200 xl:inline-flex",
+            "site-nav-compact headline absolute left-12 hidden min-h-11 items-center text-[1.25rem] leading-none text-ink transition-opacity duration-200 xl:inline-flex",
             compact ? "opacity-100" : "pointer-events-none opacity-0",
           )}
         >
@@ -80,7 +80,7 @@ export function SiteNav() {
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden items-center lg:flex">
+        <ul className="site-nav-links hidden items-center lg:flex">
           {SECTIONS.map((s, i) => (
             <Fragment key={s.id}>
               {i > 0 ? (

@@ -909,6 +909,53 @@ html.reading {
   }
 }
 
+/* The front page as an open spread (wide screens): masthead and lead story
+   on the left page, the "In This Issue" panels and colophon on the right.
+   Each page is set at print width (820px) and scaled to fit its half of the
+   screen; FrontSpread measures the exact factor, these are first-paint guesses. */
+.front-left {
+  --text-masthead: clamp(2.75rem, 15cqi, 7rem);
+}
+@media (min-width: 1024px) {
+  .front-spread {
+    --front-zoom-guess: 0.53;
+  }
+  .front-spread > .zoom-page {
+    zoom: var(--front-zoom, var(--front-zoom-guess));
+  }
+  .front-right {
+    padding-top: 1.5rem;
+  }
+  .front-left .site-nav-compact {
+    display: none;
+  }
+  /* All nine section links on one line across the page. */
+  .front-left .site-nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    padding-inline: 0.125rem;
+  }
+  .front-left .site-nav-links > li[aria-hidden="true"] {
+    padding-inline: 0.3rem;
+  }
+}
+@media (min-width: 1280px) {
+  .front-spread {
+    --front-zoom-guess: 0.68;
+  }
+}
+@media (min-width: 1440px) {
+  .front-spread {
+    --front-zoom-guess: 0.78;
+  }
+}
+@media (min-width: 1680px) {
+  .front-spread {
+    --front-zoom-guess: 0.93;
+  }
+}
+
 /* Page footer line: folio number at the outer corner. */
 .zoom-folio {
   display: flex;

@@ -26,9 +26,9 @@ import {
  * Opening experience: "A Journey Into My World" (intro-design-spec, Feature A).
  * In code only: this is the portfolio's take on the Marauder's Map.
  *
- * Phase state machine: discovery → unfolding → map → leaving → closed.
- * (The ink and house phases are kept in the renderer but no longer scheduled:
- * the owner asked for a shorter opening.)
+ * Phase state machine: discovery → unfolding → closed (fade to the front page).
+ * (The ink, house and map phases are kept in the renderer but no longer
+ * scheduled: the owner asked for a shorter opening without the map screen.)
  */
 
 type Phase = "discovery" | "unfolding" | "ink" | "house" | "map" | "leaving" | "closed";
@@ -315,19 +315,6 @@ export function Intro() {
   const ANNOUNCE_MAP = `${COPY.revealed} Choose a destination, or ${COPY.enter}.`;
 
   // ---- Timeline -------------------------------------------------------------
-  const startMap = useCallback(() => {
-    setPhase("map");
-    setStep(1);
-    after(2200, () => setAnnounce(ANNOUNCE_MAP));
-    playChime();
-    after(500, () => setStep(2));
-    after(600, () => setStep(3));
-    after(900, () => setStep(4));
-    after(1300, () => setStep(5));
-    after(1400, () => setStep(6));
-    after(2200, () => setStep(7));
-  }, [after, ANNOUNCE_MAP]);
-
   const swear = useCallback(() => {
     if (swore.current || exiting.current) return;
     swore.current = true;
@@ -337,17 +324,20 @@ export function Intro() {
     rootRef.current?.focus({ preventScroll: true });
 
     if (still) {
-      setPhase("map");
-      setStep(ALL);
-      after(100, () => setAnnounce(ANNOUNCE_MAP));
+      exiting.current = true;
+      fadeOut("front-page");
       return;
     }
     setPhase("unfolding");
     playCrack();
     after(small ? 300 : 350, () => playRustle(1));
     after(small ? 750 : 1100, () => playRustle(0.7));
-    after(small ? 1500 : 1800, startMap);
-  }, [after, startMap, ANNOUNCE_MAP]);
+    // Once the map has unfolded, open straight onto the front page.
+    after(small ? 1500 : 1800, () => {
+      exiting.current = true;
+      fadeOut("front-page");
+    });
+  }, [after, fadeOut]);
 
   const showMap = useCallback(() => {
     setPhase("map");
