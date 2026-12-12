@@ -49,7 +49,7 @@ export function Masthead() {
       </div>
 
       {/* Tagline */}
-      <p className="pb-4 text-center text-base italic text-ink-brown sm:text-deck">
+      <p className="text-balance pb-4 text-center text-base italic text-ink-brown sm:text-deck">
         <span aria-hidden="true" className="text-house-antique">
           —❦—{" "}
         </span>

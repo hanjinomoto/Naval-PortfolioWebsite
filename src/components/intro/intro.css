@@ -41,9 +41,11 @@ html.intro-pending body {
   --f-fell-sc: var(--font-im-fell-sc), "IM Fell English SC", Georgia, serif;
   --f-script: var(--font-pinyon), var(--font-im-fell), Georgia, serif;
 
-  /* Opened sheet size (A.4) */
-  --W: min(92vw, 1080px, calc((100svh - 140px) * 1.5625));
+  /* Opened sheet size (A.4). vh first: browsers without svh keep a valid size. */
+  --W: min(92vw, 1080px, calc((100vh - 140px) * 1.5625));
   --H: calc(var(--W) * 0.64);
+  /* Controls clearance: their top offset (notch-aware) + 44px + 8px gap. */
+  --i-top: calc(max(12px, env(safe-area-inset-top)) + 52px);
 
   position: fixed;
   inset: 0;
@@ -59,10 +61,21 @@ html.intro-pending body {
     opacity 300ms ease;
 }
 
+@supports (height: 100svh) {
+  .intro-root {
+    --W: min(92vw, 1080px, calc((100svh - 140px) * 1.5625));
+  }
+}
+
 @media (max-width: 639px) {
   .intro-root {
     --W: min(92vw, 440px);
-    --H: min(78svh, calc(var(--W) * 1.45));
+    --H: min(78vh, calc(var(--W) * 1.45));
+  }
+  @supports (height: 100svh) {
+    .intro-root {
+      --H: min(78svh, calc(var(--W) * 1.45));
+    }
   }
 }
 
@@ -155,7 +168,9 @@ html.intro-pending body {
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 64px 4vw 0;
+  /* 64px top without a notch; insets only apply with viewport-fit=cover. */
+  padding: var(--i-top) max(4vw, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(4vw, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -164,11 +179,21 @@ html.intro-pending body {
   flex: none;
   width: var(--W);
   /* Centre sheet + prompt row; extra content (tablet ledger) flows below. */
-  margin-top: max(0px, calc((100svh - 64px - var(--H) - 76px) / 2));
+  margin-top: max(0px, calc((100vh - 64px - var(--H) - 76px) / 2));
+}
+@supports (height: 100svh) {
+  .intro-column {
+    margin-top: max(0px, calc((100svh - 64px - var(--H) - 76px) / 2));
+  }
 }
 @media (max-width: 639px) {
   .intro-column {
-    margin-top: max(0px, calc((100svh - 88px - var(--H)) / 2));
+    margin-top: max(0px, calc((100vh - 88px - var(--H)) / 2));
+  }
+  @supports (height: 100svh) {
+    .intro-column {
+      margin-top: max(0px, calc((100svh - 88px - var(--H)) / 2));
+    }
   }
 }
 .intro-stage {
@@ -1623,5 +1648,87 @@ html.intro-pending body {
   }
   .intro-root[data-motion="reduced"] .house-emblem {
     height: 44px;
+  }
+}
+
+/* ---- Small and short screens ------------------------------------------- */
+/* When the static (reduced-motion) text is taller than the sheet, the text
+   scrolls inside it; keep "Show the map" in view and its focus ring visible. */
+@media (max-width: 639px), (max-height: 500px) {
+  .text-stage > .show-map-btn {
+    position: sticky;
+    bottom: 0;
+    /* Soft parchment halo hides the text scrolling behind the button. */
+    box-shadow:
+      inset 0 0 0 3px var(--i-charcoal),
+      inset 0 0 0 4px rgba(242, 232, 213, 0.55),
+      0 0 14px 12px rgba(242, 232, 213, 0.95);
+  }
+  .text-stage > .show-map-btn:hover {
+    box-shadow:
+      inset 0 0 0 3px #493727,
+      inset 0 0 0 4px rgba(242, 232, 213, 0.55),
+      0 0 14px 12px rgba(242, 232, 213, 0.95);
+  }
+}
+
+/* Short viewports (phones in landscape): tighter text so the lines being
+   written stay inside the sheet. */
+@media (max-height: 500px) {
+  .text-stage {
+    gap: 0.5rem;
+    padding: 4% 6%;
+  }
+  .ink-group {
+    gap: 0.5rem;
+  }
+  .ink-name,
+  .intro-root[data-motion="reduced"] .ink-name {
+    margin-block: 0;
+    font-size: clamp(2rem, 10vh, 3rem);
+  }
+  .name-flourish {
+    margin-top: -0.5rem;
+  }
+  .house-emblem,
+  .intro-root[data-motion="reduced"] .house-emblem {
+    height: 48px;
+  }
+}
+
+/* Phones in landscape: icon-only controls in a column at the right edge, so
+   the sheet can use the full height instead of half the screen. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 640px) {
+  .intro-root {
+    --W: min(92vw, 1080px, calc((100vh - 24px) * 1.5625), calc(100vw - 136px));
+  }
+  @supports (height: 100svh) {
+    .intro-root {
+      --W: min(92vw, 1080px, calc((100svh - 24px) * 1.5625), calc(100vw - 136px));
+    }
+  }
+  .intro-scroll {
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+  .intro-column {
+    margin-top: 0;
+  }
+  .intro-controls {
+    flex-direction: column;
+  }
+  .intro-control {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+  .intro-control-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

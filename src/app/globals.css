@@ -343,6 +343,13 @@
     color: var(--color-gilt-ink);
   }
 
+  /* Enlarges the touch area of an inline text link without moving the text
+     (vertical padding on inline boxes does not affect line layout). */
+  .tap-inline {
+    padding-block: 0.6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .break-anywhere {
     overflow-wrap: anywhere;
   }

@@ -24,11 +24,13 @@ export function IntroControls({ soundOn, onToggleSound, onSkip }: IntroControlsP
           <VolumeX size={16} aria-hidden="true" focusable="false" />
         )}
         <span className="sr-only">Sound</span>
-        <span aria-hidden="true">{soundOn ? "Sound on" : "Sound off"}</span>
+        <span aria-hidden="true" className="intro-control-text">
+          {soundOn ? "Sound on" : "Sound off"}
+        </span>
       </button>
       <button type="button" className="intro-control" onClick={onSkip}>
         <SkipForward size={16} aria-hidden="true" focusable="false" />
-        <span>Skip intro</span>
+        <span className="intro-control-text">Skip intro</span>
       </button>
     </div>
   );

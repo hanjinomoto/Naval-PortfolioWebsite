@@ -102,7 +102,7 @@ export function FrontPage() {
                 <p className="drop-cap measure mt-4">{featured.summary}</p>
                 <p className="mt-3 text-small italic text-ink-faded">
                   Continued in{" "}
-                  <a href="#projects" className="link-ink not-italic">
+                  <a href="#projects" className="link-ink tap-inline not-italic">
                     Section {sectionMeta("projects").letter}, Projects
                   </a>
                   .
@@ -143,7 +143,7 @@ export function FrontPage() {
                 >
                   <p className="kicker text-gilt-ink">{t.kicker}</p>
                   <h3 className="headline mt-1 text-headline-sm">
-                    <a href={t.href} className="hover:text-gilt-ink hover:underline hover:decoration-1 hover:underline-offset-4">
+                    <a href={t.href} className="tap-inline hover:text-gilt-ink hover:underline hover:decoration-1 hover:underline-offset-4">
                       {t.title}
                     </a>
                   </h3>

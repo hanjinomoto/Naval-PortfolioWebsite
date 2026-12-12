@@ -142,7 +142,7 @@ export function SiteNav() {
       <div
         id={PANEL_ID}
         hidden={!open}
-        className="absolute inset-x-0 top-full max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b-2 border-ink bg-paper-fresh shadow-lg lg:hidden"
+        className="absolute inset-x-0 top-full max-h-[calc(100vh-3.5rem)] overflow-y-auto supports-[height:100dvh]:max-h-[calc(100dvh-3.5rem)] border-b-2 border-ink bg-paper-fresh shadow-lg lg:hidden"
       >
         <ul className="page-container">
           {SECTIONS.map((s) => (

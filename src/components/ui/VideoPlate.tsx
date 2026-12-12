@@ -57,7 +57,8 @@ export function VideoPlate({ src, label }: VideoPlateProps) {
     <div className="photo-frame relative">
       <video
         ref={videoRef}
-        src={src}
+        // "#t=0.1" makes mobile Safari paint the first frame before playback.
+        src={`${src}#t=0.1`}
         aria-label={label}
         muted
         loop

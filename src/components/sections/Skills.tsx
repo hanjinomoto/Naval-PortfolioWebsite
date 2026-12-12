@@ -47,10 +47,14 @@ export function Skills() {
               <ul className="mt-2 text-small leading-relaxed">
                 {group.items.map((item, i) => (
                   <li key={item} className="inline">
+                    {/* Spaces around the separator give the line a break point on narrow screens. */}
                     {i > 0 ? (
-                      <span aria-hidden="true" className="px-1.5 text-[0.6em] align-middle text-house-antique">
-                        ■
-                      </span>
+                      <>
+                        {" "}
+                        <span aria-hidden="true" className="px-0.5 text-[0.6em] align-middle text-house-antique">
+                          ■
+                        </span>{" "}
+                      </>
                     ) : null}
                     {item}
                   </li>
@@ -60,7 +64,7 @@ export function Skills() {
           ))}
           <p className="break-inside-avoid text-small italic text-ink-faded">
             Inquire: Box I, Owl Post.{" "}
-            <a href="#contact" className="link-ink not-italic">
+            <a href="#contact" className="link-ink tap-inline not-italic">
               Send word
             </a>
           </p>
