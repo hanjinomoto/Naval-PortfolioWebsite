@@ -22,9 +22,9 @@ export function ProjectFeature({ project, plate, continuedLabel, featured = fals
   const titleId = `project-${project.id}`;
 
   return (
-    <article aria-labelledby={titleId} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <article aria-labelledby={titleId} className="grid grid-cols-1 gap-8 @pg-lg:grid-cols-12">
       {/* Plate: image if supplied, otherwise a typographic panel */}
-      <figure className="m-0 w-full sm:mx-auto sm:max-w-[480px] lg:col-span-5 lg:mx-0 lg:max-w-none">
+      <figure className="m-0 w-full @pg-sm:mx-auto @pg-sm:max-w-[480px] @pg-lg:col-span-5 @pg-lg:mx-0 @pg-lg:max-w-none">
         {project.video ? (
           <VideoPlate src={project.video} label={`Demo recording of ${project.title}`} />
         ) : project.image ? (
@@ -65,7 +65,7 @@ export function ProjectFeature({ project, plate, continuedLabel, featured = fals
       </figure>
 
       {/* Article text */}
-      <div className="lg:col-span-7">
+      <div className="@pg-lg:col-span-7">
         {featured ? <span className="ribbon">Featured Project</span> : null}
         <Kicker dash className="mt-4">
           {project.category} · <span className="tabular">{project.period}</span>
@@ -82,7 +82,7 @@ export function ProjectFeature({ project, plate, continuedLabel, featured = fals
 
         <button
           type="button"
-          className="btn-secondary mt-6 w-full sm:w-auto"
+          className="btn-secondary mt-6 w-full @pg-sm:w-auto"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((v) => !v)}

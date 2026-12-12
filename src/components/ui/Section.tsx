@@ -16,7 +16,7 @@ export function Section({ id, labelledBy, tone = "light", children, className }:
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("py-12 sm:py-16 lg:py-24", tone === "dark" && "band-library", className)}
+      className={cn("py-12 @pg-sm:py-16 @pg-lg:py-24", tone === "dark" && "band-library", className)}
     >
       <Reveal className="page-container">{children}</Reveal>
     </section>

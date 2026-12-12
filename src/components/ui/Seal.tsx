@@ -14,7 +14,7 @@ export function Seal({ uid, className, variant = "default" }: SealProps) {
   const house = variant === "house";
   return (
     <div
-      className={cn("wax-seal h-20 w-20 lg:h-24 lg:w-24", house && "wax-seal-house", className)}
+      className={cn("wax-seal h-20 w-20 @pg-lg:h-24 @pg-lg:w-24", house && "wax-seal-house", className)}
       aria-hidden="true"
     >
       {house ? (

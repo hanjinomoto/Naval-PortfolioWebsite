@@ -142,7 +142,7 @@ export function ContactForm({ to, recipientName }: { to: string; recipientName: 
       })}
 
       <div>
-        <button type="submit" className="btn-primary w-full sm:w-auto">
+        <button type="submit" className="btn-primary w-full @pg-sm:w-auto">
           <Send size={18} aria-hidden="true" />
           Seal &amp; Send
         </button>

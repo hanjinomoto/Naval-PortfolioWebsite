@@ -6,6 +6,7 @@ import { Achievements } from "@/components/sections/Achievements";
 import { Contact } from "@/components/sections/Contact";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
+import { Intro } from "@/components/intro/Intro";
 import { FrontPage } from "@/components/sections/FrontPage";
 import { Organizations } from "@/components/sections/Organizations";
 import { Projects } from "@/components/sections/Projects";
@@ -15,31 +16,36 @@ import { ZoomReader } from "@/components/zoom/ZoomReader";
 
 export default function HomePage() {
   return (
-    <ZoomReader
-      front={
-        <>
-          <a href="#main" className="skip-link">
-            Skip to main content
-          </a>
-          <Masthead />
-          <SiteNav />
-          <main id="main" tabIndex={-1}>
-            <FrontPage />
-            <FrontIndex />
-          </main>
-        </>
-      }
-      sections={{
-        about: <About />,
-        education: <Education />,
-        skills: <Skills />,
-        experience: <Experience />,
-        organizations: <Organizations />,
-        projects: <Projects />,
-        achievements: <Achievements />,
-        contact: <Contact />,
-      }}
-      footer={<Footer />}
-    />
+    <>
+      <Intro />
+      <div id="site">
+        <ZoomReader
+          front={
+            <>
+              <a href="#main" className="skip-link">
+                Skip to main content
+              </a>
+              <Masthead />
+              <SiteNav />
+              <main id="main" tabIndex={-1}>
+                <FrontPage />
+                <FrontIndex />
+              </main>
+            </>
+          }
+          sections={{
+            about: <About />,
+            education: <Education />,
+            skills: <Skills />,
+            experience: <Experience />,
+            organizations: <Organizations />,
+            projects: <Projects />,
+            achievements: <Achievements />,
+            contact: <Contact />,
+          }}
+          footer={<Footer />}
+        />
+      </div>
+    </>
   );
 }

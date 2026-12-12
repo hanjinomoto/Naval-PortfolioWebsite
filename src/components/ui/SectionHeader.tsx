@@ -15,7 +15,7 @@ export function SectionHeader({ sectionId, headingId, title, deck, tone = "light
   return (
     <div
       className={cn(
-        "mb-8 border-t-2 border-b pt-3 pb-5 lg:mb-12",
+        "mb-8 border-t-2 border-b pt-3 pb-5 @pg-lg:mb-12",
         dark ? "border-t-candle border-b-candle/40" : "border-t-ink border-b-rule-soft",
       )}
     >

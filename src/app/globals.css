@@ -62,6 +62,14 @@
   --space-10: 8rem;
 
   --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Page-width breakpoints for the section articles (@pg-sm: … @pg-xl:).
+     They mirror sm/md/lg/xl but measure the page an article sits on, so a
+     half-width page in the reader's two-page spread gets the tablet layout. */
+  --container-pg-sm: 40rem;
+  --container-pg-md: 48rem;
+  --container-pg-lg: 64rem;
+  --container-pg-xl: 80rem;
 }
 
 /* Font families map to the next/font CSS variables set on <html>. */
@@ -803,6 +811,206 @@ html.reading {
 }
 .zoom-card-dark:has(.zoom-card-link:focus-visible) {
   outline-color: var(--color-house-gold);
+}
+
+/* ------------------------------------------------------------------
+   Pages and the two-page spread
+   Each section article sits on a .zoom-page, which is a size container:
+   the article's @pg-* classes and the rules below measure the page, not
+   the window. Without the reader each page is simply full width.
+   ------------------------------------------------------------------ */
+.zoom-page {
+  container-type: inline-size;
+  position: relative;
+  background-color: var(--color-parchment);
+}
+.zoom-page .page-container {
+  max-width: calc(1240px + 6rem);
+  padding-inline: 1.25rem;
+}
+.zoom-page .col-text {
+  column-count: 1;
+}
+.zoom-page .envelope {
+  --flap-h: 0px;
+}
+@container (min-width: 40rem) {
+  .zoom-page .page-container {
+    padding-inline: 2rem;
+  }
+  .zoom-page .envelope {
+    --flap-h: 9rem;
+  }
+}
+@container (min-width: 64rem) {
+  .zoom-page .page-container {
+    padding-inline: 3rem;
+  }
+  .zoom-page .col-text {
+    column-count: 2;
+  }
+  .zoom-page .envelope {
+    --flap-h: 10.5rem;
+  }
+}
+/* Headline sizes follow the page width instead of the window width. */
+.zoom-page {
+  --text-headline-xl: clamp(3rem, 10cqi, 6rem);
+  --text-headline-lg: clamp(2.25rem, 7cqi, 3.75rem);
+  --text-headline-md: clamp(1.75rem, 4.5cqi, 2.5rem);
+}
+
+/* The desk the open newspaper lies on. */
+.zoom-desk {
+  background-color: var(--color-paper-aged);
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.25), transparent 60%);
+}
+
+.zoom-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.zoom-spread > .zoom-page[hidden] {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .zoom-desk {
+    padding: 1.5rem 4.5rem 2.5rem;
+  }
+  .zoom-spread {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1560px;
+    margin-inline: auto;
+    box-shadow:
+      0 1px 0 rgba(23, 23, 23, 0.25),
+      0 24px 50px -24px rgba(23, 23, 23, 0.55);
+    outline: 1px solid var(--color-rule-soft);
+  }
+  /* The fold: shading on both sides of the centre line. */
+  .zoom-spread > .zoom-page::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3rem;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .zoom-spread > .zoom-page[data-side="left"]::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(23, 23, 23, 0.16), rgba(23, 23, 23, 0.04) 35%, transparent);
+  }
+  .zoom-spread > .zoom-page[data-side="right"]::after {
+    left: 0;
+    background: linear-gradient(to right, rgba(23, 23, 23, 0.2), rgba(23, 23, 23, 0.05) 35%, transparent);
+    border-left: 1px solid rgba(23, 23, 23, 0.25);
+  }
+}
+
+/* Page footer line: folio number at the outer corner. */
+.zoom-folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--color-rule-soft);
+}
+.zoom-page[data-side="left"] .zoom-folio {
+  flex-direction: row-reverse;
+}
+.band-library + .zoom-folio,
+.zoom-page:has(.band-library) .zoom-folio {
+  background-color: var(--color-library);
+  color: var(--color-candle);
+  border-top-color: rgba(194, 166, 107, 0.4);
+}
+
+/* Big edge targets for turning: a folded corner that lifts on hover. */
+.zoom-edge {
+  position: fixed;
+  top: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 7rem;
+  margin-top: -3.5rem;
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-paper-fresh);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 200ms var(--ease-editorial);
+}
+.zoom-edge[data-dir="prev"] {
+  left: 0.75rem;
+}
+.zoom-edge[data-dir="next"] {
+  right: 0.75rem;
+}
+.zoom-edge:hover {
+  background-color: var(--color-ink);
+  color: var(--color-paper-fresh);
+}
+.zoom-edge[data-dir="prev"]:hover {
+  transform: translateX(-3px);
+}
+.zoom-edge[data-dir="next"]:hover {
+  transform: translateX(3px);
+}
+.zoom-edge:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+  background-color: var(--color-paper-fresh);
+  color: var(--color-ink);
+}
+
+/* The turning leaf (a snapshot of the pages, animated in 3D). */
+.zoom-turn {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  perspective: 2400px;
+}
+.zoom-turn-face {
+  position: absolute;
+  overflow: hidden;
+  background-color: var(--color-parchment);
+}
+.zoom-turn-face > .zoom-page {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.zoom-turn-face .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.zoom-leaf {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.zoom-leaf > .zoom-turn-face {
+  inset: 0;
+  backface-visibility: hidden;
+}
+.zoom-leaf > .zoom-turn-face[data-face="back"] {
+  transform: rotateY(180deg);
+}
+.zoom-leaf-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(23, 23, 23, 0.35), transparent);
+  opacity: 0;
 }
 
 /* ------------------------------------------------------------------

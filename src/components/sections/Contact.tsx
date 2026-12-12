@@ -50,22 +50,22 @@ export function Contact() {
         tone="dark"
       />
 
-      <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:items-start">
+      <div className="grid grid-cols-1 gap-10 @pg-xl:grid-cols-12 @pg-xl:items-start">
         {/* Envelope */}
-        <div className="surface-light envelope mx-auto w-full max-w-[720px] xl:col-span-7">
-          <div className="envelope-flap hidden sm:block" aria-hidden="true">
+        <div className="surface-light envelope mx-auto w-full max-w-[720px] @pg-xl:col-span-7">
+          <div className="envelope-flap hidden @pg-sm:block" aria-hidden="true">
             <span />
           </div>
           {/* Charcoal twine across the envelope, behind the seal (>=640 only). */}
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 top-[var(--flap-h)] hidden h-[6px] -translate-y-1/2 bg-house-charcoal sm:block"
+            className="absolute inset-x-0 top-[var(--flap-h)] hidden h-[6px] -translate-y-1/2 bg-house-charcoal @pg-sm:block"
           />
-          <div className="relative flex justify-center pt-6 sm:absolute sm:inset-x-0 sm:top-[var(--flap-h)] sm:-translate-y-1/2 sm:pt-0">
+          <div className="relative flex justify-center pt-6 @pg-sm:absolute @pg-sm:inset-x-0 @pg-sm:top-[var(--flap-h)] @pg-sm:-translate-y-1/2 @pg-sm:pt-0">
             <Seal uid="contact-seal" variant="house" />
           </div>
 
-          <div className="relative px-6 pb-8 pt-6 sm:px-10 sm:pt-[calc(var(--flap-h)+3.5rem)] sm:pb-10">
+          <div className="relative px-6 pb-8 pt-6 @pg-sm:px-10 @pg-sm:pt-[calc(var(--flap-h)+3.5rem)] @pg-sm:pb-10">
             <p className="kicker flex items-center gap-2 text-[0.8125rem] text-house-brown">
               <span aria-hidden="true" className="inline-block h-px w-6 bg-house-antique" />
               {CONTACT_SEAL_KICKER}
@@ -124,19 +124,19 @@ export function Contact() {
             </ul>
 
             {primary ? (
-              <a href={`mailto:${primary.address}`} className="btn-primary mt-6 w-full sm:w-auto">
+              <a href={`mailto:${primary.address}`} className="btn-primary mt-6 w-full @pg-sm:w-auto">
                 <Mail size={18} aria-hidden="true" />
                 Dispatch an Owl (Email)
               </a>
             ) : null}
 
-            <Quill className="pointer-events-none absolute right-4 bottom-4 hidden h-24 w-24 text-ink-brown sm:block lg:h-28 lg:w-28" />
+            <Quill className="pointer-events-none absolute right-4 bottom-4 hidden h-24 w-24 text-ink-brown @pg-sm:block @pg-lg:h-28 @pg-lg:w-28" />
           </div>
         </div>
 
         {/* Letter sheet with the form */}
         {primary ? (
-          <div className="surface-light mx-auto w-full max-w-[720px] border border-rule-soft bg-paper-fresh p-6 text-ink shadow-[0_18px_40px_-18px_rgba(0,0,0,0.8)] sm:p-10 xl:col-span-5 xl:max-w-none">
+          <div className="surface-light mx-auto w-full max-w-[720px] border border-rule-soft bg-paper-fresh p-6 text-ink shadow-[0_18px_40px_-18px_rgba(0,0,0,0.8)] @pg-sm:p-10 @pg-xl:col-span-5 @pg-xl:max-w-none">
             <ContactForm to={primary.address} recipientName={person.fullName} />
           </div>
         ) : null}

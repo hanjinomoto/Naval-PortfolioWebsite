@@ -25,11 +25,11 @@ export function Skills() {
 
       <div className="border border-ink">
         <p
-          className="headline bg-ink px-4 py-2 text-center text-[1.5rem] leading-tight text-house-gold sm:text-[1.75rem]"
+          className="headline bg-ink px-4 py-2 text-center text-[1.5rem] leading-tight text-house-gold @pg-sm:text-[1.75rem]"
         >
           Classifieds: Skills &amp; Competencies
         </p>
-        <div className="gap-8 p-5 sm:columns-2 sm:p-6 lg:columns-3 xl:columns-4 [column-rule:1px_solid_var(--color-rule-soft)]">
+        <div className="gap-8 p-5 @pg-sm:columns-2 @pg-sm:p-6 @pg-lg:columns-3 @pg-xl:columns-4 [column-rule:1px_solid_var(--color-rule-soft)]">
           {portfolio.skills.map((group) => (
             <div key={group.id} className="mb-6 break-inside-avoid border-b border-rule-soft pb-5 last:border-b-0">
               <h3 className="headline text-headline-sm">

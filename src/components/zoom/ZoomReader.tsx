@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { flushSync } from "react-dom";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Newspaper } from "lucide-react";
 import { READER_SECTIONS, cn } from "@/components/site";
+import { ZOOM_OPEN_EVENT } from "@/components/intro/introBus";
 
 type ZoomReaderProps = {
   /** The newspaper front page (masthead, nav, lead story, section panels). */
@@ -16,10 +17,80 @@ type ZoomReaderProps = {
 type Rect = { left: number; top: number; width: number; height: number };
 
 const OPEN_MS = 720;
-const TURN_MS = 200;
+const TURN_MS = 820;
 const EASE = "cubic-bezier(0.7, 0, 0.2, 1)";
+const TURN_EASE = "cubic-bezier(0.45, 0.05, 0.3, 1)";
 const IDS = READER_SECTIONS.map((s) => s.id);
 const isSection = (id: string) => IDS.includes(id);
+/** Two-page spreads from this width up; one page at a time below it. */
+const WIDE_QUERY = "(min-width: 1024px)";
+
+/** The page(s) on show when `id` is open: its spread on wide screens. */
+function pagesFor(id: string, wide: boolean): string[] {
+  const i = IDS.indexOf(id);
+  if (i < 0) return [];
+  if (!wide) return [id];
+  const start = i - (i % 2);
+  return IDS.slice(start, start + 2);
+}
+
+function metaOf(id: string) {
+  return READER_SECTIONS.find((s) => s.id === id)!;
+}
+
+/** "Pages 2–3: About Me & Education" or "Page 2: About Me". */
+function pagesLabel(ids: string[]) {
+  const m = ids.map(metaOf);
+  if (m.length === 1) return `Page ${m[0].page}: ${m[0].label}`;
+  return `Pages ${m[0].page}–${m[m.length - 1].page}: ${m.map((x) => x.label).join(" & ")}`;
+}
+
+type Box = { left: number; top: number; width: number; height: number };
+
+/**
+ * A still copy of a page's visible part, for the turning leaf. Videos are
+ * replaced by a canvas holding their current frame, ids are removed so the
+ * copy never clashes with the live page.
+ */
+function snapshot(page: HTMLElement, box: Box): HTMLDivElement {
+  const r = page.getBoundingClientRect();
+  const face = document.createElement("div");
+  face.className = "zoom-turn-face";
+  const copy = page.cloneNode(true) as HTMLElement;
+  copy.removeAttribute("hidden");
+  copy.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  copy.style.top = `${r.top - box.top}px`;
+  copy.style.width = `${r.width}px`;
+
+  const live = page.querySelectorAll("video");
+  copy.querySelectorAll("video").forEach((v, i) => {
+    const src = live[i];
+    const c = document.createElement("canvas");
+    c.width = src?.videoWidth || 16;
+    c.height = src?.videoHeight || 9;
+    c.className = v.className;
+    try {
+      if (src) c.getContext("2d")?.drawImage(src, 0, 0, c.width, c.height);
+    } catch {
+      /* frame not ready: the canvas stays the frame's dark ground */
+    }
+    v.replaceWith(c);
+  });
+
+  const shade = document.createElement("div");
+  shade.className = "zoom-leaf-shade";
+  face.append(copy, shade);
+  return face;
+}
+
+function place(el: HTMLElement, b: Box) {
+  Object.assign(el.style, {
+    left: `${b.left}px`,
+    top: `${b.top}px`,
+    width: `${b.width}px`,
+    height: `${b.height}px`,
+  });
+}
 /** Links to these close the reader and land on the front page. */
 const FRONT_IDS = new Set(["front-page", "masthead", "main", "top"]);
 
@@ -56,10 +127,16 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [shownId, setShownId] = useState<string | null>(null);
   const [settled, setSettled] = useState(false);
+  const [wide, setWide] = useState(false);
 
   const paperRef = useRef<HTMLDivElement>(null);
   const readerRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const spreadRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const wideRef = useRef(false);
+  wideRef.current = wide;
+  const touch = useRef<{ x: number; y: number; t: number } | null>(null);
   const busy = useRef(false);
   const pushed = useRef(false);
   const openRef = useRef<string | null>(null);
@@ -211,13 +288,23 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
   }, []);
 
   /* -------------------------------------------------------- turn page */
+  /**
+   * Turn to the page holding `id`. A snapshot of the current page is lifted
+   * as a leaf and turned over in 3D, revealing the new page underneath; on a
+   * two-page spread the leaf's back carries the new left (or right) page and
+   * lands on it, the way a newspaper sheet turns.
+   */
   const turn = useCallback((id: string) => {
     const from = openRef.current;
     const sheet = sheetRef.current;
     const reader = readerRef.current;
-    if (busy.current || !from || from === id || !sheet || !reader) return;
+    const spread = spreadRef.current;
+    if (busy.current || !from || from === id || !sheet || !reader || !spread) return;
     history.replaceState({ zoom: id }, "", `#${id}`);
 
+    const isWide = wideRef.current;
+    const before = pagesFor(from, isWide);
+    const after = pagesFor(id, isWide);
     const swap = () => {
       flushSync(() => {
         setOpenId(id);
@@ -226,25 +313,136 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
       reader.scrollTop = 0;
       sheet.focus({ preventScroll: true });
     };
+
+    // Already on this spread (e.g. a link to the facing page): nothing turns.
+    if (before.join() === after.join()) {
+      flushSync(() => {
+        setOpenId(id);
+        setShownId(id);
+      });
+      return;
+    }
     if (prefersReducedMotion()) return swap();
 
+    const pageEl = (pid: string) => spread.querySelector<HTMLElement>(`[data-page="${pid}"]`);
+    const forward = IDS.indexOf(id) > IDS.indexOf(from);
+    const top = Math.max(0, barRef.current?.getBoundingClientRect().bottom ?? 0);
+    const vh = window.innerHeight;
+    const boxOf = (el: HTMLElement): Box => {
+      const r = el.getBoundingClientRect();
+      const t = Math.max(r.top, top);
+      return { left: r.left, top: t, width: r.width, height: Math.max(0, Math.min(r.bottom, vh) - t) };
+    };
+
     busy.current = true;
-    const dir = IDS.indexOf(id) > IDS.indexOf(from) ? 1 : -1;
-    const out = sheet.animate(
-      [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-40 * dir}px)` }],
-      { duration: TURN_MS, easing: "ease-in", fill: "forwards" },
-    );
-    out.finished
-      .then(() => {
+    const layer = document.createElement("div");
+    layer.className = "zoom-turn";
+    layer.setAttribute("aria-hidden", "true");
+    layer.inert = true;
+    layer.style.clipPath = `inset(${top}px 0px 0px 0px)`; // never over the toolbar
+    const leaf = document.createElement("div");
+    leaf.className = "zoom-leaf";
+
+    const anims: Animation[] = [];
+    const opts: KeyframeAnimationOptions = { duration: TURN_MS, easing: TURN_EASE, fill: "forwards" };
+    const shadeOf = (face: HTMLElement) => face.querySelector<HTMLElement>(".zoom-leaf-shade")!;
+
+    if (isWide && before.length === 2) {
+      // The page that turns is the right one going forward, the left one going back.
+      const [oldL, oldR] = before.map(pageEl) as HTMLElement[];
+      const moving = forward ? oldR : oldL;
+      const staying = forward ? oldL : oldR;
+      const leafBox = boxOf(moving);
+      const stayBox = boxOf(staying);
+
+      const under = snapshot(staying, stayBox);
+      place(under, stayBox);
+      const front = snapshot(moving, leafBox);
+      front.dataset.face = "front";
+
+      swap();
+
+      // Back of the leaf: the new page it lands on, on the other side.
+      const landing = pageEl(forward ? after[0] : after[1]);
+      place(leaf, leafBox);
+      leaf.append(front);
+      if (landing) {
+        const back = snapshot(landing, leafBox);
+        back.dataset.face = "back";
+        leaf.append(back);
+        anims.push(shadeOf(back).animate([{ opacity: 0.7 }, { opacity: 0.7, offset: 0.5 }, { opacity: 0 }], opts));
+      }
+      layer.append(under, leaf);
+      reader.append(layer);
+
+      leaf.style.transformOrigin = forward ? "left center" : "right center";
+      anims.push(
+        leaf.animate(
+          [{ transform: "rotateY(0deg)" }, { transform: `rotateY(${forward ? -180 : 180}deg)` }],
+          opts,
+        ),
+        shadeOf(front).animate([{ opacity: 0 }, { opacity: 0.75, offset: 0.5 }, { opacity: 0.75 }], opts),
+      );
+    } else {
+      // One page at a time: forward lifts the old page away to the left;
+      // back lays the earlier page down over it from the left.
+      const old = pageEl(before[0]);
+      if (!old) {
+        busy.current = false;
+        return swap();
+      }
+      const box = boxOf(old);
+      place(leaf, box);
+      leaf.style.transformOrigin = "left center";
+
+      if (forward) {
+        const front = snapshot(old, box);
+        leaf.append(front);
         swap();
-        out.cancel();
-        return sheet.animate(
-          [{ opacity: 0, transform: `translateX(${40 * dir}px)` }, { opacity: 1, transform: "none" }],
-          { duration: TURN_MS + 80, easing: "ease-out" },
-        ).finished;
-      })
+        layer.append(leaf);
+        reader.append(layer);
+        anims.push(
+          leaf.animate(
+            [
+              { transform: "rotateY(0deg)", opacity: 1 },
+              { opacity: 1, offset: 0.6 },
+              { transform: "rotateY(-105deg)", opacity: 0 },
+            ],
+            opts,
+          ),
+          shadeOf(front).animate([{ opacity: 0 }, { opacity: 0.8 }], opts),
+        );
+      } else {
+        const under = snapshot(old, box);
+        place(under, box);
+        swap();
+        const incoming = pageEl(after[0]);
+        if (!incoming) {
+          busy.current = false;
+          return;
+        }
+        const face = snapshot(incoming, box);
+        leaf.append(face);
+        layer.append(under, leaf);
+        reader.append(layer);
+        anims.push(
+          leaf.animate(
+            [
+              { transform: "rotateY(-105deg)", opacity: 0 },
+              { opacity: 1, offset: 0.4 },
+              { transform: "rotateY(0deg)", opacity: 1 },
+            ],
+            opts,
+          ),
+          shadeOf(face).animate([{ opacity: 0.8 }, { opacity: 0 }], opts),
+        );
+      }
+    }
+
+    Promise.all(anims.map((a) => a.finished))
       .catch(() => undefined)
       .finally(() => {
+        layer.remove();
         busy.current = false;
       });
   }, []);
@@ -264,7 +462,46 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
   /* ---------------------------------------------------- wiring / sync */
   useEffect(() => {
     setEnhanced(true);
+    const mq = window.matchMedia(WIDE_QUERY);
+    const sync = () => setWide(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
+
+  /** The neighbouring page or spread, for the turn controls. */
+  const neighbour = useCallback((step: 1 | -1): string | null => {
+    const id = openRef.current;
+    if (!id) return null;
+    const pages = pagesFor(id, wideRef.current);
+    const i = step === 1 ? IDS.indexOf(pages[pages.length - 1]) + 1 : IDS.indexOf(pages[0]) - 1;
+    return IDS[i] ?? null;
+  }, []);
+
+  const turnBy = useCallback(
+    (step: 1 | -1) => {
+      const target = neighbour(step);
+      if (target) turn(target);
+    },
+    [neighbour, turn],
+  );
+
+  /* Swipe left/right on touch screens turns the page. */
+  const onTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    touch.current = e.touches.length === 1 && t ? { x: t.clientX, y: t.clientY, t: Date.now() } : null;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    const t = e.changedTouches[0];
+    if (!start || !t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - start.t < 700) {
+      turnBy(dx < 0 ? 1 : -1);
+    }
+  };
 
   useEffect(() => {
     if (!enhanced) return;
@@ -311,21 +548,47 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
     };
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && openRef.current) {
+      if (!openRef.current) return;
+      if (e.key === "Escape") {
         e.preventDefault();
         requestClose();
+        return;
+      }
+      // Arrow keys turn the page, except while typing or using a control
+      // that needs them.
+      if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        const el = e.target as HTMLElement | null;
+        if (el?.closest("input, textarea, select, video, [contenteditable=''], [contenteditable='true']")) return;
+        e.preventDefault();
+        turnBy(e.key === "ArrowRight" ? 1 : -1);
       }
     };
 
+    // The opening map hands over a destination: open it at once (the intro's
+    // own exit animation covers the change), with a history entry for Back.
+    const onIntroOpen = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (!isSection(id) || openRef.current) return;
+      history.pushState({ zoom: id }, "", `#${id}`);
+      pushed.current = true;
+      setOpenId(id);
+      setShownId(id);
+      setSettled(true);
+      document.documentElement.classList.add("reading");
+      requestAnimationFrame(() => sheetRef.current?.focus({ preventScroll: true }));
+    };
+
     document.addEventListener("click", onClick);
+    window.addEventListener(ZOOM_OPEN_EVENT, onIntroOpen);
     window.addEventListener("popstate", onPop);
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("click", onClick);
+      window.removeEventListener(ZOOM_OPEN_EVENT, onIntroOpen);
       window.removeEventListener("popstate", onPop);
       document.removeEventListener("keydown", onKey);
     };
-  }, [enhanced, open, close, turn, requestClose]);
+  }, [enhanced, open, close, turn, turnBy, requestClose]);
 
   /* ----------------------------------------------------------- render */
   if (!enhanced) {
@@ -334,7 +597,9 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
         <div>{front}</div>
         <div>
           {READER_SECTIONS.map((s) => (
-            <div key={s.id}>{sections[s.id]}</div>
+            <div key={s.id} className="zoom-page">
+              {sections[s.id]}
+            </div>
           ))}
         </div>
         {footer}
@@ -342,10 +607,12 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
     );
   }
 
-  const index = shownId ? IDS.indexOf(shownId) : -1;
-  const meta = index >= 0 ? READER_SECTIONS[index] : null;
-  const prev = index > 0 ? READER_SECTIONS[index - 1] : null;
-  const next = index >= 0 && index < READER_SECTIONS.length - 1 ? READER_SECTIONS[index + 1] : null;
+  const pages = shownId ? pagesFor(shownId, wide) : [];
+  const prevId = shownId ? (IDS[IDS.indexOf(pages[0]) - 1] ?? null) : null;
+  const nextId = shownId ? (IDS[IDS.indexOf(pages[pages.length - 1]) + 1] ?? null) : null;
+  const prevPages = prevId ? pagesFor(prevId, wide) : null;
+  const nextPages = nextId ? pagesFor(nextId, wide) : null;
+  const here = pages.length ? pagesLabel(pages) : "";
 
   return (
     <>
@@ -364,10 +631,10 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
         hidden={!openId}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={meta ? `${meta.id}-title` : undefined}
+        aria-label={here || undefined}
       >
         <div ref={sheetRef} className="zoom-sheet" tabIndex={-1}>
-          <div className="zoom-bar">
+          <div ref={barRef} className="zoom-bar">
             <div className="page-container flex h-14 items-center justify-between gap-2 lg:h-16">
               <button type="button" className="btn-secondary min-h-11 gap-2 px-3" onClick={requestClose}>
                 <Newspaper size={18} aria-hidden="true" />
@@ -375,28 +642,27 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
                   Front page<span className="sr-only">: zoom back out to the whole issue</span>
                 </span>
               </button>
-              {meta ? (
-                <p className="kicker hidden text-center text-ink-faded sm:block">
-                  Section {meta.letter} · {meta.label} ·{" "}
-                  <span className="tabular">Page {meta.page}</span>
+              {pages.length ? (
+                <p className="kicker hidden text-center text-ink-faded sm:block" aria-live="polite">
+                  {here}
                 </p>
               ) : null}
               <div className="flex items-center gap-1">
                 <button
                   type="button"
                   className="btn-secondary min-h-11 min-w-11 px-2"
-                  disabled={!prev}
-                  onClick={() => prev && turn(prev.id)}
-                  aria-label={prev ? `Previous page: ${prev.label}` : "Previous page"}
+                  disabled={!prevPages}
+                  onClick={() => turnBy(-1)}
+                  aria-label={prevPages ? `Turn back to ${pagesLabel(prevPages)}` : "Previous page"}
                 >
                   <ChevronLeft size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   className="btn-secondary min-h-11 min-w-11 px-2"
-                  disabled={!next}
-                  onClick={() => next && turn(next.id)}
-                  aria-label={next ? `Next page: ${next.label}` : "Next page"}
+                  disabled={!nextPages}
+                  onClick={() => turnBy(1)}
+                  aria-label={nextPages ? `Turn to ${pagesLabel(nextPages)}` : "Next page"}
                 >
                   <ChevronRight size={18} aria-hidden="true" />
                 </button>
@@ -404,19 +670,58 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
             </div>
           </div>
 
-          {READER_SECTIONS.map((s) => (
-            <div key={s.id} hidden={s.id !== shownId}>
-              {sections[s.id]}
+          <div className="zoom-desk" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            <div ref={spreadRef} className="zoom-spread">
+              {READER_SECTIONS.map((s) => {
+                const shown = pages.includes(s.id);
+                const side = wide && shown ? (pages[0] === s.id ? "left" : "right") : undefined;
+                return (
+                  <div key={s.id} className="zoom-page" data-page={s.id} data-side={side} hidden={!shown}>
+                    {sections[s.id]}
+                    <p className="zoom-folio kicker text-ink-faded" aria-hidden="true">
+                      <span className="tabular">Page {s.page}</span>
+                      <span>
+                        The Naval Chronicle · Section {s.letter}
+                      </span>
+                    </p>
+                  </div>
+                );
+              })}
             </div>
-          ))}
+          </div>
 
-          <nav aria-label="Turn the page" className="page-container pb-12">
+          {wide ? (
+            <>
+              <button
+                type="button"
+                className="zoom-edge"
+                data-dir="prev"
+                disabled={!prevPages}
+                onClick={() => turnBy(-1)}
+                aria-label={prevPages ? `Turn back to ${pagesLabel(prevPages)}` : "Previous page"}
+              >
+                <ChevronLeft size={22} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="zoom-edge"
+                data-dir="next"
+                disabled={!nextPages}
+                onClick={() => turnBy(1)}
+                aria-label={nextPages ? `Turn to ${pagesLabel(nextPages)}` : "Next page"}
+              >
+                <ChevronRight size={22} aria-hidden="true" />
+              </button>
+            </>
+          ) : null}
+
+          <nav aria-label="Turn the page" className="page-container pt-8 pb-12">
             <span className="rule-double" aria-hidden="true" />
             <div className="flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              {prev ? (
-                <button type="button" className="btn-secondary" onClick={() => turn(prev.id)}>
+              {prevPages ? (
+                <button type="button" className="btn-secondary" onClick={() => turnBy(-1)}>
                   <ArrowLeft size={18} aria-hidden="true" />
-                  Page {prev.page}: {prev.label}
+                  {pagesLabel(prevPages)}
                 </button>
               ) : (
                 <button type="button" className="btn-secondary" onClick={requestClose}>
@@ -424,9 +729,9 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
                   Back to the front page
                 </button>
               )}
-              {next ? (
-                <button type="button" className="btn-primary" onClick={() => turn(next.id)}>
-                  Continued on page {next.page}: {next.label}
+              {nextPages ? (
+                <button type="button" className="btn-primary" onClick={() => turnBy(1)}>
+                  Continued on {pagesLabel(nextPages)}
                   <ArrowRight size={18} aria-hidden="true" />
                 </button>
               ) : (
@@ -436,6 +741,12 @@ export function ZoomReader({ front, sections, footer }: ZoomReaderProps) {
                 </button>
               )}
             </div>
+            <p className="mt-4 hidden text-center text-small italic text-ink-faded lg:block">
+              Tip: use the ← and → keys, or the tabs at the edges, to turn the page.
+            </p>
+            <p className="mt-4 text-center text-small italic text-ink-faded lg:hidden">
+              Tip: swipe left or right to turn the page.
+            </p>
           </nav>
         </div>
       </div>

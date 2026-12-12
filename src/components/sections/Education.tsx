@@ -17,12 +17,12 @@ export function Education() {
         tone="dark"
       />
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 @pg-lg:grid-cols-2">
         {portfolio.education.map((entry) => (
           <article
             key={entry.id}
             aria-labelledby={`edu-${entry.id}`}
-            className="border border-candle/40 bg-library-raised/60 p-6 sm:p-8"
+            className="border border-candle/40 bg-library-raised/60 p-6 @pg-sm:p-8"
           >
             {entry.level ? <Kicker tone="dark">{entry.level}</Kicker> : null}
             <h3 id={`edu-${entry.id}`} className="headline mt-2 text-headline-md text-parchment">

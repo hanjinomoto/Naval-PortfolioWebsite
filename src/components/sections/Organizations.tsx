@@ -17,10 +17,10 @@ export function Organizations() {
 
       <div className="flex flex-col gap-12">
         {portfolio.organizations.map((org) => (
-          <div key={org.id} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div key={org.id} className="grid grid-cols-1 gap-8 @pg-lg:grid-cols-12">
             <article
               aria-labelledby={`org-${org.id}`}
-              className="lg:col-span-7 lg:border-r lg:border-rule-soft lg:pr-8"
+              className="@pg-lg:col-span-7 @pg-lg:border-r @pg-lg:border-rule-soft @pg-lg:pr-8"
             >
               {ORGANIZATION_RIBBONS[org.id] ? (
                 <p className="ribbon-house mb-4">{ORGANIZATION_RIBBONS[org.id]}</p>
@@ -39,8 +39,8 @@ export function Organizations() {
               </ul>
             </article>
 
-            <aside aria-label={`${org.name} at a glance`} className="flex flex-col gap-8 lg:col-span-5">
-              <div className="clipping lg:motion-safe:rotate-[0.4deg]">
+            <aside aria-label={`${org.name} at a glance`} className="flex flex-col gap-8 @pg-lg:col-span-5">
+              <div className="clipping @pg-lg:motion-safe:rotate-[0.4deg]">
                 <Kicker>At a Glance</Kicker>
                 <dl className="mt-3 divide-y divide-rule-soft text-small">
                   <div className="grid grid-cols-[6.5rem_1fr] gap-3 py-2">

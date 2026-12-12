@@ -16,11 +16,11 @@ const KIND_LABEL: Record<Training["kind"], string> = {
 
 /** Asymmetric 12-col collage spans and alternating tilts (desktop only, motion-safe). */
 const LAYOUT = [
-  "lg:col-span-5 lg:motion-safe:-rotate-[0.6deg]",
-  "lg:col-span-7 lg:motion-safe:rotate-[0.4deg]",
-  "lg:col-span-7 lg:motion-safe:rotate-[0.4deg]",
-  "lg:col-span-5 lg:motion-safe:-rotate-[0.6deg]",
-  "lg:col-span-6 lg:col-start-4 lg:motion-safe:-rotate-[0.4deg]",
+  "@pg-lg:col-span-5 @pg-lg:motion-safe:-rotate-[0.6deg]",
+  "@pg-lg:col-span-7 @pg-lg:motion-safe:rotate-[0.4deg]",
+  "@pg-lg:col-span-7 @pg-lg:motion-safe:rotate-[0.4deg]",
+  "@pg-lg:col-span-5 @pg-lg:motion-safe:-rotate-[0.6deg]",
+  "@pg-lg:col-span-6 @pg-lg:col-start-4 @pg-lg:motion-safe:-rotate-[0.4deg]",
 ];
 
 type Clip = {
@@ -64,7 +64,7 @@ export function Achievements() {
         deck="Clippings from the archive: honours, forums and seminars attended."
       />
 
-      <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+      <ul className="grid grid-cols-1 gap-8 @pg-sm:grid-cols-2 @pg-lg:grid-cols-12 @pg-lg:gap-10">
         {clips.map((clip, i) => (
           <li
             key={clip.key}

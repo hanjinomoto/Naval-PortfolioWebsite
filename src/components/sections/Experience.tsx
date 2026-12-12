@@ -32,10 +32,10 @@ export function Experience() {
           <li key={entry.id}>
             <article
               aria-labelledby={`exp-${entry.id}`}
-              className="grid grid-cols-1 gap-x-8 gap-y-3 border-l-2 border-rule-soft py-6 pl-4 sm:grid-cols-6 sm:border-l-0 sm:pl-0 lg:grid-cols-12 lg:py-8"
+              className="grid grid-cols-1 gap-x-8 gap-y-3 border-l-2 border-rule-soft py-6 pl-4 @pg-sm:grid-cols-6 @pg-sm:border-l-0 @pg-sm:pl-0 @pg-lg:grid-cols-12 @pg-lg:py-8"
             >
               {/* Dateline */}
-              <div className="sm:col-span-2 lg:col-span-3">
+              <div className="@pg-sm:col-span-2 @pg-lg:col-span-3">
                 <p className="kicker tabular text-ink-faded">
                   {entry.date ? (
                     entry.date
@@ -54,10 +54,10 @@ export function Experience() {
               </div>
 
               {/* Body, with the timeline spine on its left edge */}
-              <div className="relative sm:col-span-4 sm:border-l sm:border-rule-soft sm:pl-8 lg:col-span-9">
+              <div className="relative @pg-sm:col-span-4 @pg-sm:border-l @pg-sm:border-rule-soft @pg-sm:pl-8 @pg-lg:col-span-9">
                 <span
                   aria-hidden="true"
-                  className="absolute top-2 -left-[4px] hidden h-[7px] w-[7px] rotate-45 bg-gilt sm:block"
+                  className="absolute top-2 -left-[4px] hidden h-[7px] w-[7px] rotate-45 bg-gilt @pg-sm:block"
                 />
                 <Kicker>{CATEGORY_LABEL[entry.category]}</Kicker>
                 {involvesCoordination(entry) ? (
