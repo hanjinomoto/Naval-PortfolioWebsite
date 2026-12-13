@@ -87,8 +87,8 @@ export function FrontIndex() {
       </div>
 
       <div className="zoom-grid mt-4">
-        <Panel id="about" headline="A Profile of the Correspondent" className="lg:col-span-6">
-          <p className="line-clamp-4">{person.about[0]}</p>
+        <Panel id="about" headline="A Profile of the Correspondent" className="lg:col-span-5">
+          <p className="line-clamp-[9]">{person.about[0]}</p>
           {person.strengths.length ? (
             <p className="mt-2 italic">Strengths: {person.strengths.join(" · ")}</p>
           ) : null}
@@ -103,10 +103,22 @@ export function FrontIndex() {
             <p className="kicker tabular mt-2">
               {university.start} – {university.end}
             </p>
+            {education.slice(1).map((e) => (
+              <div key={e.id} className="mt-3 border-t border-candle/40 pt-3">
+                <p className="font-semibold text-parchment">{e.school}</p>
+                <p>
+                  {e.degree}
+                  {e.honors ? `, ${e.honors}` : ""}
+                </p>
+                <p className="kicker tabular mt-1">
+                  {e.start} – {e.end}
+                </p>
+              </div>
+            ))}
           </Panel>
         ) : null}
 
-        <Panel id="skills" headline="Skills & Tools" className="lg:col-span-3">
+        <Panel id="skills" headline="Skills & Tools" className="lg:col-span-4">
           <Lines
             items={skills.map((g) => ({
               key: g.id,
@@ -134,14 +146,14 @@ export function FrontIndex() {
               items={organizations.map((o) => ({ key: o.id, strong: o.role, rest: `${o.name}, ${o.period}` }))}
             />
             {organizations[0].highlights[0] ? (
-              <p className="mt-2 line-clamp-3 italic">{organizations[0].highlights[0]}</p>
+              <p className="mt-2 line-clamp-5 italic">{organizations[0].highlights[0]}</p>
             ) : null}
           </Panel>
         ) : null}
 
         {featured ? (
           <Panel id="projects" headline={featured.title} className="lg:col-span-4">
-            <p className="line-clamp-3">{featured.summary}</p>
+            <p className="line-clamp-6">{featured.summary}</p>
             {projects.length > 1 ? (
               <p className="mt-2 italic">
                 Also: {projects.slice(1).map((p) => p.title).join(" · ")}

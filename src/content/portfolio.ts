@@ -25,6 +25,13 @@ export type Education = {
   notes?: string[];
 };
 
+export type Photo = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type Experience = {
   id: string;
   role: string;
@@ -33,6 +40,10 @@ export type Experience = {
   date: string | null;
   highlights: string[];
   category: "work" | "event" | "immersion";
+  /** Photographs from this engagement, shown in the Experience slideshow. */
+  photos?: Photo[];
+  /** Short name for the slideshow's "jump to" buttons. */
+  photosLabel?: string;
   needsConfirmation?: string;
 };
 
@@ -69,7 +80,8 @@ export type Training = {
   organizer: string;
   institution?: string;
   date: string;
-  kind: "forum" | "seminar" | "symposium" | "secretariat" | "workshop" | "training";
+  kind:
+    "forum" | "seminar" | "symposium" | "secretariat" | "workshop" | "training";
   needsConfirmation?: string;
 };
 
@@ -180,6 +192,39 @@ export const portfolio: Portfolio = {
       date: "June 2026",
       highlights: ["Called cues", "Coordinated with the contestants"],
       category: "event",
+      photosLabel: "Araw ng Kagitingan",
+      photos: [
+        {
+          src: "/images/ArawngKagitingan2026/ANK1.jpg",
+          width: 1440,
+          height: 2560,
+          alt: "The event stage roof under a clear sky, with a Kalayaan 2026 banner",
+        },
+        {
+          src: "/images/ArawngKagitingan2026/ANK2.png",
+          width: 401,
+          height: 564,
+          alt: "Confetti bursting over the performers gathered on the open parade ground",
+        },
+        {
+          src: "/images/ArawngKagitingan2026/ANK3.jpg",
+          width: 1439,
+          height: 2560,
+          alt: "Jertz and a colleague in a selfie, both wearing production passes",
+        },
+        {
+          src: "/images/ArawngKagitingan2026/ANK4.png",
+          width: 403,
+          height: 650,
+          alt: "Performers lined up across the parade ground, with an inset selfie of Jertz wearing a headset",
+        },
+        {
+          src: "/images/ArawngKagitingan2026/ANK5.png",
+          width: 406,
+          height: 608,
+          alt: "Jertz wearing a headset and glasses beside a performer's fan",
+        },
+      ],
       needsConfirmation:
         "Araw ng Kagitingan is normally April 9; confirm the June 2026 date and the organizer/venue.",
     },
@@ -190,6 +235,15 @@ export const portfolio: Portfolio = {
       date: "April 2025",
       highlights: ["Called cues", "Coordinated with the contestants"],
       category: "event",
+      photosLabel: "Montalban Festival 2025",
+      photos: [
+        {
+          src: "/images/Montalban2025/Montalban20251.png",
+          width: 841,
+          height: 819,
+          alt: "Jertz standing on stage beneath the Montalban Festival 2025 backdrop",
+        },
+      ],
     },
     {
       id: "work-immersion-lgu-bagabag",
@@ -202,6 +256,57 @@ export const portfolio: Portfolio = {
         "Created publication materials for advisories and announcements",
       ],
       category: "immersion",
+      photosLabel: "Work Immersion",
+      photos: [
+        {
+          src: "/images/WorkImmersion/WI1.jpg",
+          width: 1280,
+          height: 960,
+          alt: "Jertz sorting documents at an office desk",
+        },
+        {
+          src: "/images/WorkImmersion/WI2.jpg",
+          width: 1280,
+          height: 960,
+          alt: "Jertz filling in paperwork at a desk in the office",
+        },
+        {
+          src: "/images/WorkImmersion/WI3.jpg",
+          width: 960,
+          height: 1280,
+          alt: "Jertz seated at the desk of the Office of the Local Chief Executive, with an official across the desk",
+        },
+        {
+          src: "/images/WorkImmersion/WI4.jpg",
+          width: 1280,
+          height: 960,
+          alt: "Jertz, wearing a face mask, reviewing documents at a workstation",
+        },
+        {
+          src: "/images/WorkImmersion/WI5.jpg",
+          width: 960,
+          height: 1280,
+          alt: "Jertz typing at a computer workstation in the office",
+        },
+        {
+          src: "/images/WorkImmersion/WI6.jpg",
+          width: 1280,
+          height: 960,
+          alt: "Jertz reviewing papers at an office desk",
+        },
+        {
+          src: "/images/WorkImmersion/WI7.jpg",
+          width: 1160,
+          height: 801,
+          alt: "Jertz with an official and two other students in matching uniforms, in the official's office",
+        },
+        {
+          src: "/images/WorkImmersion/W8.jpg",
+          width: 1280,
+          height: 960,
+          alt: "Jertz with a large group posing together outside the building's arched entrance",
+        },
+      ],
     },
     {
       id: "production-assistant",
@@ -229,7 +334,7 @@ export const portfolio: Portfolio = {
         "Processed the group's documents, such as event requirements and the scholarship lineup",
       ],
       needsConfirmation:
-        "The last bullet is cut off on the CV (\"...Event Requirements, Scholarship Lineup, and\"). Supply the missing item(s).",
+        'The last bullet is cut off on the CV ("...Event Requirements, Scholarship Lineup, and"). Supply the missing item(s).',
     },
   ],
 
@@ -238,7 +343,8 @@ export const portfolio: Portfolio = {
       id: "smartflow-nlex",
       category: "Academic Project", // CV heading: "Academic Project Experience"
       title: "SmartFlow NLEX",
-      subtitle: "A Decision-Intelligence System for Traffic and Incident Management on the North Luzon Expressway",
+      subtitle:
+        "A Decision-Intelligence System for Traffic and Incident Management on the North Luzon Expressway",
       role: "Quality Assurance",
       period: "A.Y. 2026–2027",
       summary:
@@ -309,7 +415,8 @@ export const portfolio: Portfolio = {
     {
       id: "17th-interactive-youth-forum",
       title: "17th Interactive Youth Forum",
-      organizer: "Philippine Association of Practitioners of Student Affairs and Services, Inc.",
+      organizer:
+        "Philippine Association of Practitioners of Student Affairs and Services, Inc.",
       date: "February 25–27, 2026",
       kind: "forum",
     },
@@ -345,7 +452,12 @@ export const portfolio: Portfolio = {
     {
       id: "tools-software",
       title: "Tools & Software",
-      items: ["Microsoft Office", "Microsoft Teams", "Google Suite", "Adobe Acrobat"],
+      items: [
+        "Microsoft Office",
+        "Microsoft Teams",
+        "Google Suite",
+        "Adobe Acrobat",
+      ],
     },
     {
       id: "technical",
@@ -359,12 +471,19 @@ export const portfolio: Portfolio = {
     {
       id: "professional",
       title: "Professional",
-      items: ["Project management", "Organizational leadership", "Teamwork and collaboration"],
+      items: [
+        "Project management",
+        "Organizational leadership",
+        "Teamwork and collaboration",
+      ],
     },
     {
       id: "communication-languages",
       title: "Communication & Languages",
-      items: ["Oral and written communication in English", "Oral and written communication in Filipino"],
+      items: [
+        "Oral and written communication in English",
+        "Oral and written communication in Filipino",
+      ],
     },
     {
       id: "social-media",

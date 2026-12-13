@@ -57,7 +57,7 @@ export function SiteNav() {
         if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
       }}
     >
-      <div className="page-container relative flex h-14 items-center justify-between lg:h-16 lg:justify-center">
+      <div className="site-nav-bar page-container relative flex h-14 items-center justify-between lg:h-16 lg:justify-center">
         {/* Compact title: always on mobile/tablet; fades in on wide desktop. */}
         <a
           href="#front-page"

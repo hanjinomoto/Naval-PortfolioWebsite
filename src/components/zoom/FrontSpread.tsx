@@ -3,11 +3,11 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 const WIDE_QUERY = "(min-width: 1024px)";
-/**
- * Print widths a page may be set at. A wider page reflows shorter, so when
- * the window is short and wide a wider setting lets the spread scale up more.
- */
-const PRINT_WIDTHS = [820, 900, 980, 1060, 1140, 1240];
+/** Narrowest print width a page is set at. */
+const MIN_PRINT = 820;
+/** Widest print width tried; a wider page reflows shorter. */
+const MAX_PRINT = 2000;
+const PRINT_STEP = 40;
 const MAX_ZOOM = 1;
 
 type FrontSpreadProps = {
@@ -19,10 +19,12 @@ type FrontSpreadProps = {
 
 /**
  * The front page as an open newspaper (wide screens): masthead and lead story
- * on the left page, the issue's panels on the right. Each page is laid out at
- * a print width and scaled so the whole spread fits the window, width and
- * height, like a real paper laid open on a desk; a story opens full size in
- * the reader. Below 1024px the pages simply stack at normal size.
+ * on the left page, the issue's panels on the right. The spread fills the
+ * whole window: each page is laid out at the narrowest print width that,
+ * scaled to fill half the window's width, still fits its height (a wider page
+ * reflows shorter). Only a window too short for that leaves desk showing at
+ * the sides. A story opens full size in the reader. Below 1024px the pages
+ * simply stack at normal size.
  */
 export function FrontSpread({ left, right, foot }: FrontSpreadProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,6 +38,7 @@ export function FrontSpread({ left, right, foot }: FrontSpreadProps) {
 
     const fit = () => {
       frame = 0;
+      spread.style.removeProperty("min-height");
       if (!mq.matches) {
         spread.style.removeProperty("--front-zoom");
         spread.style.removeProperty("--front-print");
@@ -46,14 +49,24 @@ export function FrontSpread({ left, right, foot }: FrontSpreadProps) {
         (desk.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / 2;
       const availH = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
 
-      // Measure each print width at zoom 1 and keep the one that scales largest.
+      // Measure print widths at zoom 1, narrowest first. The first that fills
+      // the width and still fits the height wins (narrowest = largest text);
+      // failing that, keep whichever scales largest within the height.
       spread.style.setProperty("--front-zoom", "1");
-      let best = { w: PRINT_WIDTHS[0], z: 0 };
-      for (const w of PRINT_WIDTHS) {
+      const heightAt = (w: number) => {
         spread.style.setProperty("--front-print", `${w}px`);
-        const h = spread.getBoundingClientRect().height;
-        const z = Math.min(MAX_ZOOM, availW / w, availH / h);
-        if (z > best.z + 0.005) best = { w, z };
+        return spread.getBoundingClientRect().height;
+      };
+      let best = { w: MIN_PRINT, z: 0 };
+      for (let w = Math.max(MIN_PRINT, Math.floor(availW)); w <= MAX_PRINT; w += PRINT_STEP) {
+        const z = Math.min(MAX_ZOOM, availW / w);
+        const h = heightAt(w);
+        if (h * z <= availH * 0.985) {
+          best = { w, z };
+          break;
+        }
+        const fit = Math.min(z, availH / h);
+        if (fit > best.z + 0.005) best = { w, z: fit };
       }
       spread.style.setProperty("--front-print", `${best.w}px`);
       // Scaled text does not shrink exactly in proportion: correct against the
@@ -65,6 +78,8 @@ export function FrontSpread({ left, right, foot }: FrontSpreadProps) {
         if (h <= availH) break;
         z = z * (availH / h) - 0.002;
       }
+      // Pages run the full height of the window; the panels stretch to meet it.
+      spread.style.minHeight = `${Math.floor(availH)}px`;
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(fit);

@@ -6,18 +6,22 @@ import { HouseSeal } from "@/components/ui/HouseSeal";
 import { HufflepuffEmblem } from "@/components/ui/HufflepuffEmblem";
 import { ReplayIntroButton } from "@/components/ui/ReplayIntroButton";
 
-const city = portfolio.person.location.split(",")[0]?.trim() ?? portfolio.person.location;
+const titleWords = PUBLICATION.name.split(" ");
+const titleHead = titleWords.slice(0, -1).join(" ");
+const titleTail = titleWords[titleWords.length - 1];
+
+const city =portfolio.person.location.split(",")[0]?.trim() ?? portfolio.person.location;
 
 /** Newspaper masthead (design-spec §3.1). The <h1> lives in the front-page story. */
 export function Masthead() {
   return (
-    <header id="masthead" className="page-container pt-4 sm:pt-6">
+    <header id="masthead" className="page-container pt-4 sm:pt-6 lg:pt-4">
       {/* Meta strip */}
-      <div className="grid grid-cols-1 items-center border-y border-ink py-1.5 text-micro text-ink-faded lg:grid-cols-3 [&>p]:mt-0">
+      <div className="grid grid-cols-1 items-center border-y border-ink py-1.5 text-micro lg:py-0 text-ink-faded lg:grid-cols-3 [&>p]:mt-0">
         <p className="kicker hidden items-center gap-x-1.5 text-[0.8125rem] lg:flex">
           <span>Vol. I · No. 1</span>
           <span aria-hidden="true">·</span>
-          <ReplayIntroButton className="kicker link-ink inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[0.8125rem]">
+          <ReplayIntroButton className="kicker link-ink inline-flex min-h-11 cursor-pointer lg:min-h-9 items-center gap-1.5 text-[0.8125rem]">
             <MapIcon size={14} aria-hidden="true" />
             Replay the intro
           </ReplayIntroButton>
@@ -37,19 +41,22 @@ export function Masthead() {
       </div>
 
       {/* Title row */}
-      <div className="flex flex-col items-center py-4 sm:py-6 lg:flex-row lg:justify-center lg:gap-8 xl:gap-12">
+      <div className="flex flex-col items-center py-4 sm:py-6 lg:flex-row lg:justify-center lg:gap-6 lg:py-3">
         <Emblem uid="mast-mobile" className="mb-2 h-10 w-10 text-ink lg:hidden" />
         <Emblem
           uid="mast-left"
           showInitials
-          className="hidden h-14 w-14 text-ink lg:block xl:h-[72px] xl:w-[72px]"
+          className="hidden h-28 w-28 text-ink lg:block"
         />
-        <p className="masthead-title text-center text-ink">{PUBLICATION.name}</p>
-        <HouseSeal uid="mast-house" className="hidden h-14 w-14 lg:grid xl:h-[72px] xl:w-[72px]" />
+        <p className="masthead-title text-center text-ink">
+          {/* Set as two lines, "The Naval / Chronicle", whatever the width. */}
+          <span className="lg:whitespace-nowrap">{titleHead}</span> {titleTail}
+        </p>
+        <HouseSeal uid="mast-house" className="hidden h-28 w-28 lg:grid" />
       </div>
 
       {/* Tagline */}
-      <p className="text-balance pb-4 text-center text-base italic text-ink-brown sm:text-deck">
+      <p className="text-balance pb-4 text-center lg:pb-2.5 text-base italic text-ink-brown sm:text-deck">
         <span aria-hidden="true" className="text-house-antique">
           —❦—{" "}
         </span>

@@ -11,7 +11,7 @@ export function FrontPage() {
       <div className="page-container">
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-6 lg:grid-cols-12">
           {/* Headline block */}
-          <div className="sm:col-span-6 lg:col-span-8 lg:row-start-1">
+          <div className="sm:col-span-6 lg:col-span-7 lg:row-start-1">
             <Kicker dash>Exclusive</Kicker>
             <h1
               id="front-page-title"
@@ -23,7 +23,7 @@ export function FrontPage() {
           </div>
 
           {/* Portrait */}
-          <div className="sm:col-span-3 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-rule-soft lg:pl-8">
+          <div className="sm:col-span-3 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-rule-soft lg:pl-8">
             {person.portrait ? (
               <FramedPhoto
                 uid="portrait"
@@ -34,7 +34,7 @@ export function FrontPage() {
                 eager
                 leadIn="Pictured:"
                 caption={`${person.fullName}, ${person.location}.`}
-                className="mx-auto w-full max-w-[300px] sm:max-w-[320px]"
+                className="mx-auto w-full max-w-[300px] sm:max-w-[320px] lg:max-w-[360px]"
               />
             ) : (
               <FramedPhoto
@@ -45,13 +45,13 @@ export function FrontPage() {
                 height={750}
                 leadIn="Pictured:"
                 caption={person.fullName}
-                className="mx-auto w-full max-w-[300px] sm:max-w-[320px]"
+                className="mx-auto w-full max-w-[300px] sm:max-w-[320px] lg:max-w-[360px]"
               />
             )}
           </div>
 
           {/* Standfirst, byline, featured story, actions */}
-          <div className="sm:col-span-3 lg:col-span-8 lg:col-start-1 lg:row-start-2">
+          <div className="sm:col-span-3 lg:col-span-7 lg:col-start-1 lg:row-start-2">
             <p className="deck">{person.intro}</p>
 
             <p className="kicker mt-5 border-y border-rule-soft py-2 text-ink-faded">
@@ -73,6 +73,15 @@ export function FrontPage() {
           </div>
         </div>
 
+        {/* The correspondent's aim, from the CV objective, as a pull quote. */}
+        {person.objective ? (
+          <figure className="mt-8 border-y-2 border-ink py-5 lg:mt-10">
+            <figcaption className="kicker text-gilt-ink">The Correspondent&rsquo;s Aim</figcaption>
+            <blockquote className="mt-2 text-deck italic leading-snug text-ink-brown lg:text-[1.625rem]">
+              <p>&ldquo;{person.objective}&rdquo;</p>
+            </blockquote>
+          </figure>
+        ) : null}
       </div>
     </section>
   );
