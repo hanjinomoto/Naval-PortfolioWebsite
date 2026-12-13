@@ -24,7 +24,7 @@ export default function HomePage() {
           front={
             // On wide screens the front page is an open newspaper: masthead and
             // lead story on the left page, the issue's panels on the right.
-            <main id="main" tabIndex={-1} className="zoom-desk">
+            <main id="main" tabIndex={-1} className="zoom-desk front-desk">
               <a href="#front-page" className="skip-link">
                 Skip to the lead story
               </a>
@@ -36,12 +36,8 @@ export default function HomePage() {
                     <FrontPage />
                   </>
                 }
-                right={
-                  <>
-                    <FrontIndex />
-                    <Footer />
-                  </>
-                }
+                right={<FrontIndex />}
+                foot={<Footer />}
               />
             </main>
           }

@@ -911,20 +911,47 @@ html.reading {
 
 /* The front page as an open spread (wide screens): masthead and lead story
    on the left page, the "In This Issue" panels and colophon on the right.
-   Each page is set at print width (820px) and scaled to fit its half of the
-   screen; FrontSpread measures the exact factor, these are first-paint guesses. */
+   Each page is set at a print width and scaled so the whole spread fits the
+   window without scrolling; FrontSpread measures the exact width and factor,
+   these are first-paint guesses. */
 .front-left {
   --text-masthead: clamp(2.75rem, 15cqi, 7rem);
 }
 @media (min-width: 1024px) {
+  .zoom-desk.front-desk {
+    padding: 0.75rem 1.5rem;
+  }
   .front-spread {
-    --front-zoom-guess: 0.53;
+    --front-zoom-guess: 0.5;
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: 1fr auto;
+    width: fit-content;
+    max-width: none;
   }
   .front-spread > .zoom-page {
     zoom: var(--front-zoom, var(--front-zoom-guess));
+    width: var(--front-print, 820px);
+  }
+  .front-left {
+    grid-column: 1;
+    grid-row: 1;
   }
   .front-right {
+    grid-column: 2;
+    grid-row: 1 / span 2;
     padding-top: 1.5rem;
+  }
+  .front-right > section {
+    padding-bottom: 2rem;
+  }
+  /* The colophon closes the left page, under the lead story. */
+  .front-foot {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .front-foot > footer {
+    padding-top: 0;
+    padding-bottom: 1.5rem;
   }
   .front-left .site-nav-compact {
     display: none;
@@ -940,19 +967,14 @@ html.reading {
     padding-inline: 0.3rem;
   }
 }
-@media (min-width: 1280px) {
+@media (min-width: 1024px) and (min-height: 800px) {
   .front-spread {
-    --front-zoom-guess: 0.68;
+    --front-zoom-guess: 0.6;
   }
 }
-@media (min-width: 1440px) {
+@media (min-width: 1440px) and (min-height: 1000px) {
   .front-spread {
-    --front-zoom-guess: 0.78;
-  }
-}
-@media (min-width: 1680px) {
-  .front-spread {
-    --front-zoom-guess: 0.93;
+    --front-zoom-guess: 0.72;
   }
 }
 
